@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE CHURCH (더 처치) — 일상 속에서 복음의 기쁨을 누리는 공동체</title>
+  <meta name="description" content="경기도 용인시 기흥구 동백중앙로 205 미도타운 203호. 최승원 목사. 주일기쁨예배, 매일희망예배, 금요회복예배." />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Noto Serif KR & Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bgBase: '#FAF9F6',
+            surface: '#FFFFFF',
+            ink: '#1F1E1C',
+            muted: '#6B6862',
+            stoneAccent: '#8C7A6B',
+            stoneHover: '#756456',
+            stoneSoft: '#F2EFEA',
+            hairline: '#E8E5DF',
+          },
+          fontFamily: {
+            sans: ['"Noto Sans KR"', 'sans-serif'],
+            serif: ['"Noto Serif KR"', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF9F6;
+      color: #1F1E1C;
+      font-family: 'Noto Sans KR', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+    }
+
+    .font-editorial {
+      font-family: 'Noto Serif KR', serif;
+    }
+
+    /* Subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF9F6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D6D1C9;
+      border-radius: 9999px;
+    }
+
+    /* Modal animation */
+    @keyframes modalFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .modal-enter {
+      animation: modalFadeIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Subtle section fade-in */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .fade-up {
+      animation: fadeUp 0.6s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-bgBase text-ink selection:bg-stoneSoft selection:text-ink">
+
+  <!-- ==================== 1. 상단 네비게이션 바 (Sticky) ==================== -->
+  <header class="sticky top-0 z-40 bg-bgBase/90 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <!-- 로고 -->
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <span class="w-2 h-2 rounded-full bg-stoneAccent group-hover:scale-125 transition-transform"></span>
+        <span class="text-base sm:text-lg font-semibold tracking-[0.2em] text-ink">THE CHURCH</span>
+      </a>
+
+      <!-- 데스크톱 메뉴 -->
+      <nav class="hidden md:flex items-center gap-9 text-sm font-medium text-muted">
+        <a href="#about" class="hover:text-ink transition-colors">소개</a>
+        <a href="#sermons" class="hover:text-ink transition-colors">예배와 말씀</a>
+        <a href="#bulletins" class="hover:text-ink transition-colors">주보</a>
+        <a href="#albums" class="hover:text-ink transition-colors">앨범</a>
+        <a href="#location" class="hover:text-ink transition-colors">오시는 길</a>
+      </nav>
+
+      <!-- 모바일 햄버거 버튼 -->
+      <button
+        id="mobileMenuBtn"
+        onclick="toggleMobileMenu()"
+        class="md:hidden p-2 -mr-2 rounded-lg text-ink hover:bg-stoneSoft transition-colors"
+        aria-label="메뉴 열기"
+      >
+        <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- 모바일 슬라이드 다운 메뉴 -->
+    <div id="mobileMenu" class="hidden md:hidden bg-surface border-b border-hairline px-6 py-4 space-y-1 text-sm font-medium text-muted">
+      <a href="#about" onclick="closeMobileMenu()" class="block py-3 border-b border-hairline/60 hover:text-ink">소개</a>
+      <a href="#sermons" onclick="closeMobileMenu()" class="block py-3 border-b border-hairline/60 hover:text-ink">예배와 말씀</a>
+      <a href="#bulletins" onclick="closeMobileMenu()" class="block py-3 border-b border-hairline/60 hover:text-ink">주보</a>
+      <a href="#albums" onclick="closeMobileMenu()" class="block py-3 border-b border-hairline/60 hover:text-ink">앨범</a>
+      <a href="#location" onclick="closeMobileMenu()" class="block py-3 hover:text-ink">오시는 길</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ==================== 2. 히어로 섹션 ==================== -->
+    <section class="pt-20 pb-20 sm:pt-28 sm:pb-28 px-5 sm:px-8 fade-up">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
+          <div class="lg:col-span-8">
+            <p class="text-xs sm:text-sm font-medium tracking-[0.22em] uppercase text-stoneAccent mb-6">
+              THE CHURCH · 더 처치
+            </p>
+            <h1 class="font-editorial text-3xl sm:text-5xl lg:text-[52px] font-medium text-ink leading-[1.38] tracking-tight mb-7">
+              일상 속에서 복음의 기쁨을<br />
+              누리는 공동체, <span class="text-stoneAccent">더 처치</span>
+            </h1>
+            <p class="text-base sm:text-lg text-muted font-light leading-relaxed max-w-xl mb-10">
+              하나님의 말씀 앞에 조용히 머물고, 주신 은혜를 평범한 하루 속에서 살아냅니다. 기쁨과 희망, 그리고 회복이 흐르는 예배의 자리로 여러분을 초대합니다.
+            </p>
+
+            <!-- 바로가기 버튼 -->
+            <div class="flex flex-wrap items-center gap-3.5">
+              <a
+                href="#sermons"
+                class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-ink text-white text-sm font-medium hover:bg-stoneHover transition-colors"
+              >
+                <span>최신 설교 보기</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </a>
+              <a
+                href="#worship-schedule"
+                class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-surface border border-hairline text-ink text-sm font-medium hover:border-stoneAccent hover:text-stoneAccent transition-colors"
+              >
+                <span>예배 시간 안내</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- 우측 미니멀 수직 구분선 & 예배 요약 -->
+          <div class="lg:col-span-4 lg:border-l lg:border-hairline lg:pl-10 pt-8 lg:pt-0 border-t lg:border-t-0 border-hairline">
+            <p class="text-[11px] font-semibold tracking-[0.2em] uppercase text-stoneAccent mb-4">Sunday Worship</p>
+            <p class="font-editorial text-xl text-ink mb-1">주일기쁨예배</p>
+            <p class="text-sm text-muted mb-5">매주 주일 오전 11:00</p>
+            <div class="h-px w-10 bg-hairline mb-5"></div>
+            <p class="text-xs text-muted leading-relaxed">
+              경기도 용인시 기흥구 동백중앙로 205<br />
+              미도타운 203호
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. 교회 소개 및 예배 시간 (#about) ==================== -->
+    <section id="about" class="py-20 sm:py-24 px-5 sm:px-8 bg-surface border-y border-hairline">
+      <div class="max-w-6xl mx-auto space-y-20">
+        <!-- 담임목사 인사말 & 핵심 가치 -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+          <div class="lg:col-span-5">
+            <p class="text-xs font-medium tracking-[0.2em] uppercase text-stoneAccent mb-3">About Us</p>
+            <h2 class="font-editorial text-2xl sm:text-3xl font-medium text-ink leading-snug mb-5">
+              본질에 충실한 예배,<br />삶으로 이어지는 신앙
+            </h2>
+            <p class="text-sm text-muted leading-relaxed mb-6">
+              더 처치(THE CHURCH)는 화려한 형식보다 하나님 앞에서의 진실한 예배와 성도 간의 따뜻한 교제를 소중히 여깁니다. 매일의 새벽을 깨우는 기도, 주일의 기쁨 가득한 찬양, 그리고 금요일 밤의 깊은 회복을 통해 주님과 동행하는 공동체를 세워가고 있습니다.
+            </p>
+            <div class="flex items-center gap-3 pt-2">
+              <span class="w-8 h-px bg-stoneAccent"></span>
+              <span class="text-sm font-medium text-ink">담임목사 최승원</span>
+            </div>
+          </div>
+
+          <!-- 3가지 핵심 가치 -->
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-6">
+            <div class="p-6 rounded-2xl bg-bgBase border border-hairline">
+              <span class="font-editorial text-xs text-stoneAccent tracking-widest block mb-3">01 · JOY</span>
+              <h3 class="font-editorial text-lg font-medium text-ink mb-2">기쁨의 예배</h3>
+              <p class="text-xs text-muted leading-relaxed">
+                주일마다 온 성도가 한마음으로 모여 복음의 감격과 감사를 올려드립니다.
+              </p>
+            </div>
+            <div class="p-6 rounded-2xl bg-bgBase border border-hairline">
+              <span class="font-editorial text-xs text-stoneAccent tracking-widest block mb-3">02 · HOPE</span>
+              <h3 class="font-editorial text-lg font-medium text-ink mb-2">희망의 말씀</h3>
+              <p class="text-xs text-muted leading-relaxed">
+                매일 새벽 말씀과 기도로 하루를 열며 흔들리지 않는 소망을 품습니다.
+              </p>
+            </div>
+            <div class="p-6 rounded-2xl bg-bgBase border border-hairline">
+              <span class="font-editorial text-xs text-stoneAccent tracking-widest block mb-3">03 · RESTORE</span>
+              <h3 class="font-editorial text-lg font-medium text-ink mb-2">회복의 공동체</h3>
+              <p class="text-xs text-muted leading-relaxed">
+                지친 영혼이 쉼을 얻고 서로를 세워주는 따뜻한 신앙의 가족을 이룹니다.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 예배 시간 안내 (#worship-schedule) -->
+        <div id="worship-schedule" class="pt-4">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-8">
+            <div>
+              <p class="text-xs font-medium tracking-[0.2em] uppercase text-stoneAccent mb-2">Worship Schedule</p>
+              <h3 class="font-editorial text-2xl font-medium text-ink">예배 시간 안내</h3>
+            </div>
+            <p class="text-xs text-muted">모든 예배는 미도타운 203호 본당에서 드려집니다.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <!-- 주일기쁨예배 -->
+            <div class="p-7 rounded-2xl bg-bgBase border border-hairline flex flex-col justify-between">
+              <div>
+                <span class="inline-block px-2.5 py-1 rounded-full bg-stoneSoft text-stoneAccent text-[11px] font-medium mb-4">주일</span>
+                <h4 class="font-editorial text-xl font-medium text-ink mb-2">주일기쁨예배</h4>
+                <p class="text-sm text-muted">온 성도가 함께 모여 복음의 기쁨을 나누는 주일 예배</p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-hairline flex items-center justify-between">
+                <span class="text-xs text-muted">시간</span>
+                <span class="text-sm font-semibold text-ink">주일 오전 11:00</span>
+              </div>
+            </div>
+
+            <!-- 매일희망예배 -->
+            <div class="p-7 rounded-2xl bg-bgBase border border-hairline flex flex-col justify-between">
+              <div>
+                <span class="inline-block px-2.5 py-1 rounded-full bg-stoneSoft text-stoneAccent text-[11px] font-medium mb-4">월 – 금</span>
+                <h4 class="font-editorial text-xl font-medium text-ink mb-2">매일희망예배</h4>
+                <p class="text-sm text-muted">말씀과 기도로 하루의 첫 시간을 주님께 드리는 새벽 예배</p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-hairline flex items-center justify-between">
+                <span class="text-xs text-muted">시간</span>
+                <span class="text-sm font-semibold text-ink">월~금 매일 새벽 6:00</span>
+              </div>
+            </div>
+
+            <!-- 금요회복예배 -->
+            <div class="p-7 rounded-2xl bg-bgBase border border-hairline flex flex-col justify-between">
+              <div>
+                <span class="inline-block px-2.5 py-1 rounded-full bg-stoneSoft text-stoneAccent text-[11px] font-medium mb-4">금요일</span>
+                <h4 class="font-editorial text-xl font-medium text-ink mb-2">금요회복예배</h4>
+                <p class="text-sm text-muted">한 주간의 지친 마음을 내려놓고 깊은 기도로 회복하는 예배</p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-hairline flex items-center justify-between">
+                <span class="text-xs text-muted">시간</span>
+                <span class="text-sm font-semibold text-ink">매주 금요일 오후 8:30</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. 예배와 말씀 (#sermons) ==================== -->
+    <section id="sermons" class="py-20 sm:py-24 px-5 sm:px-8">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-12">
+          <div>
+            <p class="text-xs font-medium tracking-[0.2em] uppercase text-stoneAccent mb-2">Worship & Word</p>
+            <h2 class="font-editorial text-2xl sm:text-3xl font-medium text-ink">예배와 말씀</h2>
+          </div>
+          <p class="text-xs text-muted">설교를 클릭하시면 영상과 말씀 요약을 보실 수 있습니다.</p>
+        </div>
+
+        <!-- 최신 설교 Featured 영역 -->
+        <div id="featuredSermonContainer" class="mb-10"></div>
+
+        <!-- 최근 설교 그리드 -->
+        <div id="sermonGridContainer" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. 주보 (#bulletins) ==================== -->
+    <section id="bulletins" class="py-20 sm:py-24 px-5 sm:px-8 bg-surface border-y border-hairline">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-12">
+          <div>
+            <p class="text-xs font-medium tracking-[0.2em] uppercase text-stoneAccent mb-2">Weekly Bulletin</p>
+            <h2 class="font-editorial text-2xl sm:text-3xl font-medium text-ink">이번 주 주보</h2>
+          </div>
+          <p class="text-xs text-muted">주보를 선택하시면 예배 순서와 교회 소식을 확인하실 수 있습니다.</p>
+        </div>
+
+        <!-- 주보 카드 리스트 -->
+        <div id="bulletinGridContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. 교회 앨범 (#albums) ==================== -->
+    <section id="albums" class="py-20 sm:py-24 px-5 sm:px-8">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-12">
+          <div>
+            <p class="text-xs font-medium tracking-[0.2em] uppercase text-stoneAccent mb-2">Community Album</p>
+            <h2 class="font-editorial text-2xl sm:text-3xl font-medium text-ink">교회 앨범</h2>
+          </div>
+          <p class="text-xs text-muted">함께 예배하고 교제한 따뜻한 순간들을 기록합니다.</p>
+        </div>
+
+        <!-- 3열 미니멀 갤러리 그리드 -->
+        <div id="albumGridContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. 오시는 길 (#location) ==================== -->
+    <section id="location" class="py-20 sm:py-24 px-5 sm:px-8 bg-surface border-t border-hairline">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <!-- 좌측: 주소 및 지도 바로가기 -->
+          <div class="lg:col-span-6 space-y-6">
+            <div>
+              <p class="text-xs font-medium tracking-[0.2em] uppercase text-stoneAccent mb-2">Location</p>
+              <h2 class="font-editorial text-2xl sm:text-3xl font-medium text-ink mb-4">오시는 길</h2>
+              <p class="text-sm text-muted leading-relaxed">
+                처음 오시는 분도 편안하게 예배에 참여하실 수 있습니다. 언제든 열린 마음으로 방문해 주세요.
+              </p>
+            </div>
+
+            <div class="p-6 sm:p-7 rounded-2xl bg-bgBase border border-hairline space-y-5">
+              <div>
+                <p class="text-xs font-medium text-stoneAccent mb-1.5">주소</p>
+                <p id="churchAddressText" class="text-base sm:text-lg font-medium text-ink leading-snug">
+                  경기도 용인시 기흥구 동백중앙로 205 미도타운 203호
+                </p>
+              </div>
+
+              <!-- 주소 복사 & 지도 앱 연결 버튼 -->
+              <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                <button
+                  onclick="copyAddress()"
+                  class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-ink hover:bg-stoneHover text-white text-xs font-medium transition-colors"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                  </svg>
+                  <span>주소 복사</span>
+                </button>
+
+                <a
+                  href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%9A%A9%EC%9D%B8%EC%8B%9C%20%EA%B8%B0%ED%9D%A5%EA%B5%AC%20%EB%8F%99%EB%B0%B1%EC%A4%91%EC%95%99%EB%A1%9C%20205%20%EB%AF%B8%EB%8F%84%ED%83%80%EC%9A%B4"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-surface border border-hairline hover:border-stoneAccent text-ink text-xs font-medium transition-colors"
+                >
+                  <span>네이버 지도</span>
+                  <svg class="w-3 h-3 text-muted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+                  </svg>
+                </a>
+
+                <a
+                  href="https://map.kakao.com/?q=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%9A%A9%EC%9D%B8%EC%8B%9C%20%EA%B8%B0%ED%9D%A5%EA%B5%AC%20%EB%8F%99%EB%B0%B1%EC%A4%91%EC%95%99%EB%A1%9C%20205%20%EB%AF%B8%EB%8F%84%ED%83%80%EC%9A%B4"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-surface border border-hairline hover:border-stoneAccent text-ink text-xs font-medium transition-colors"
+                >
+                  <span>카카오맵</span>
+                  <svg class="w-3 h-3 text-muted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 우측: 예배 요약 카드 -->
+          <div class="lg:col-span-6">
+            <div class="p-7 sm:p-8 rounded-2xl bg-bgBase border border-hairline">
+              <p class="text-xs font-medium tracking-[0.18em] uppercase text-stoneAccent mb-5">Worship Summary</p>
+              <ul class="divide-y divide-hairline text-sm">
+                <li class="py-4 first:pt-0 flex items-center justify-between gap-4">
+                  <div>
+                    <p class="font-medium text-ink">주일기쁨예배</p>
+                    <p class="text-xs text-muted mt-0.5">미도타운 203호 본당</p>
+                  </div>
+                  <span class="font-medium text-ink shrink-0">주일 오전 11:00</span>
+                </li>
+                <li class="py-4 flex items-center justify-between gap-4">
+                  <div>
+                    <p class="font-medium text-ink">매일희망예배</p>
+                    <p class="text-xs text-muted mt-0.5">새벽 말씀과 기도</p>
+                  </div>
+                  <span class="font-medium text-ink shrink-0">월~금 매일 새벽 6:00</span>
+                </li>
+                <li class="py-4 last:pb-0 flex items-center justify-between gap-4">
+                  <div>
+                    <p class="font-medium text-ink">금요회복예배</p>
+                    <p class="text-xs text-muted mt-0.5">찬양과 깊은 기도회</p>
+                  </div>
+                  <span class="font-medium text-ink shrink-0">매주 금요일 오후 8:30</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 8. 푸터 ==================== -->
+  <footer class="bg-bgBase border-t border-hairline py-12 px-5 sm:px-8">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div class="space-y-1.5">
+        <p class="text-sm font-semibold tracking-[0.2em] text-ink">THE CHURCH (더 처치)</p>
+        <p class="text-xs text-muted">경기도 용인시 기흥구 동백중앙로 205 미도타운 203호 · 담임목사 최승원</p>
+      </div>
+      <p class="text-xs text-muted">© 2026 THE CHURCH. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ==================== 모달 1: 설교 상세 & 유튜브 플레이어 ==================== -->
+  <div id="sermonModal" class="hidden fixed inset-0 z-50 bg-ink/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'sermonModal')">
+    <div class="bg-surface rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl modal-enter max-h-[90vh] flex flex-col">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-hairline shrink-0">
+        <span class="text-xs font-medium tracking-[0.18em] uppercase text-stoneAccent">Sermon</span>
+        <button onclick="closeSermonModal()" class="p-1.5 rounded-full hover:bg-stoneSoft text-muted hover:text-ink transition-colors" aria-label="닫기">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="sermonModalBody" class="p-6 overflow-y-auto space-y-5"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 모달 2: 주보 뷰어 ==================== -->
+  <div id="bulletinModal" class="hidden fixed inset-0 z-50 bg-ink/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'bulletinModal')">
+    <div class="bg-surface rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl modal-enter max-h-[90vh] flex flex-col">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-hairline shrink-0">
+        <span class="text-xs font-medium tracking-[0.18em] uppercase text-stoneAccent">Weekly Bulletin</span>
+        <button onclick="closeModal('bulletinModal')" class="p-1.5 rounded-full hover:bg-stoneSoft text-muted hover:text-ink transition-colors" aria-label="닫기">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="bulletinModalBody" class="p-6 sm:p-8 overflow-y-auto space-y-6"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 모달 3: 앨범 라이트박스 ==================== -->
+  <div id="albumModal" class="hidden fixed inset-0 z-50 bg-ink/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'albumModal')">
+    <div class="bg-surface rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl modal-enter max-h-[90vh] flex flex-col">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-hairline shrink-0">
+        <span id="albumModalDate" class="text-xs font-medium tracking-wider text-stoneAccent"></span>
+        <button onclick="closeModal('albumModal')" class="p-1.5 rounded-full hover:bg-stoneSoft text-muted hover:text-ink transition-colors" aria-label="닫기">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="albumModalBody" class="p-6 overflow-y-auto space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 토스트 알림 ==================== -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-2">
+    <div class="bg-ink text-white text-xs sm:text-sm px-5 py-3 rounded-full shadow-lg flex items-center gap-2 whitespace-nowrap">
+      <span class="w-2 h-2 rounded-full bg-stoneAccent"></span>
+      <span id="toastMessage">알림</span>
+    </div>
+  </div>
+
+  <!-- ==================== JavaScript: 구글 시트 연동 및 UI 로직 ==================== -->
+  <script>
+    // =========================================================================
+    // [설정] Google Apps Script 웹 앱 URL
+    // 구글 시트 연동 준비가 완료되면 아래 큰따옴표 안에 배포된 URL을 붙여넣으세요.
+    // 비워두면 아래의 기본 샘플 데이터가 자동으로 표시됩니다.
+    // =========================================================================
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxugwpZKdRDArQcXdqlrjgKjr073woUyxEUdVOQ1fRdX0L0kzafrFhREnimw6PJSJfZ/exec"
+
+    // 기본 샘플 데이터 (구글 시트 URL이 비어있거나 네트워크 오류 시 자동 표시)
+    const FALLBACK_DATA = {
+      sermons: [
+        {
+          date: "2026.12.13",
+          title: "기다림의 계절, 우리 안에 오시는 참 빛",
+          scripture: "이사야 9장 2절 - 7절",
+          preacher: "최승원 목사",
+          youtubeUrl: "",
+          summary: "분주하고 불확실한 시대 속에서도 하나님은 여전히 우리 가운데 빛으로 찾아오십니다. 대림절을 맞아 조용히 마음을 비우고 주님의 평강과 기쁨을 맞이하는 믿음의 걸음을 함께 묵상합니다."
+        },
+        {
+          date: "2026.12.06",
+          title: "일상 속에서 누리는 복음의 기쁨",
+          scripture: "빌립보서 4장 4절 - 7절",
+          preacher: "최승원 목사",
+          youtubeUrl: "",
+          summary: "환경이 흔들려도 주 안에서 기뻐할 수 있는 이유는 주님이 우리와 가까이 계시기 때문입니다. 염려를 기도로 바꾸며 평범한 하루 속에서 복음의 기쁨을 살아내는 은혜를 나눕니다."
+        },
+        {
+          date: "2026.11.29",
+          title: "새벽을 깨우는 희망의 기도",
+          scripture: "시편 57편 7절 - 11절",
+          preacher: "최승원 목사",
+          youtubeUrl: "",
+          summary: "다윗이 가장 어두운 동굴 속에서 새벽을 깨우며 찬양했던 것처럼, 매일의 첫 시간을 하나님께 드릴 때 우리의 삶에 흔들리지 않는 소망이 자리 잡게 됩니다."
+        },
+        {
+          date: "2026.11.22",
+          title: "지친 영혼을 새롭게 하시는 주님",
+          scripture: "마태복음 11장 28절 - 30절",
+          preacher: "최승원 목사",
+          youtubeUrl: "",
+          summary: "수고하고 무거운 짐을 홀로 지고 살아가는 우리에게 주님은 참된 쉼을 약속하십니다. 금요회복예배와 주일의 은혜 속에서 영혼이 다시 일어서는 회복을 경험하길 소망합니다."
+        }
+      ],
+      bulletins: [
+        {
+          date: "2026.12.13",
+          title: "2026년 12월 13일 주일기쁨예배 주보",
+          imageUrl: "",
+          order: "예배로의 부름 · 인도자\n경배와 찬양 · 다 함께\n대표 기도 · 성도 대표\n성경 봉독 · 이사야 9:2-7\n설교 말씀 · 기다림의 계절, 우리 안에 오시는 참 빛 (최승원 목사)\n봉헌 및 축도 · 최승원 목사",
+          news: "1. 오늘 주일기쁨예배에 오신 모든 분을 주님의 이름으로 환영합니다.\n2. 매일희망예배가 월~금 매일 새벽 6시에 본당에서 드려집니다.\n3. 금요회복예배가 매주 금요일 오후 8시 30분에 본당에서 드려집니다.\n4. 성탄 감사 예배 준비를 위해 함께 기도해 주시기 바랍니다."
+        },
+        {
+          date: "2026.12.06",
+          title: "2026년 12월 6일 주일기쁨예배 주보",
+          imageUrl: "",
+          order: "예배로의 부름 · 인도자\n경배와 찬양 · 다 함께\n성경 봉독 · 빌립보서 4:4-7\n설교 말씀 · 일상 속에서 누리는 복음의 기쁨 (최승원 목사)\n축도 · 최승원 목사",
+          news: "1. 대림절 둘째 주일입니다. 오실 주님을 기쁨으로 기다리는 한 주 되시길 바랍니다.\n2. 예배 후 다과와 함께 따뜻한 교제의 시간이 준비되어 있습니다."
+        },
+        {
+          date: "2026.11.29",
+          title: "2026년 11월 29일 주일기쁨예배 주보",
+          imageUrl: "",
+          order: "예배로의 부름 · 인도자\n경배와 찬양 · 다 함께\n성경 봉독 · 시편 57:7-11\n설교 말씀 · 새벽을 깨우는 희망의 기도 (최승원 목사)\n축도 · 최승원 목사",
+          news: "1. 12월 매일희망예배 말씀 묵상 본문이 안내 데스크에 비치되어 있습니다.\n2. 연말 이웃 사랑 나눔을 위해 마음을 모아주셔서 감사합니다."
+        },
+        {
+          date: "2026.11.22",
+          title: "2026년 11월 22일 주일기쁨예배 주보",
+          imageUrl: "",
+          order: "감사 찬양 · 다 함께\n성경 봉독 · 마태복음 11:28-30\n설교 말씀 · 지친 영혼을 새롭게 하시는 주님 (최승원 목사)\n축도 · 최승원 목사",
+          news: "1. 한 해 동안 지켜주신 하나님의 은혜에 감사드리는 주일입니다.\n2. 금요회복예배에서 나라와 교회를 위해 함께 기도합니다."
+        }
+      ],
+      albums: [
+        {
+          date: "2026.12.13",
+          title: "주일기쁨예배의 따뜻한 아침",
+          imageUrl: "https://images.unsplash.com/photo-1438232992991-995b7058bbb3?auto=format&fit=crop&w=900&q=80",
+          description: "햇살이 스며드는 예배당에서 온 성도가 한마음으로 주일을 열었습니다."
+        },
+        {
+          date: "2026.12.06",
+          title: "말씀을 묵상하는 고요한 시간",
+          imageUrl: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&w=900&q=80",
+          description: "매일희망예배와 주일 말씀을 통해 삶의 방향을 다시 점검합니다."
+        },
+        {
+          date: "2026.11.29",
+          title: "예배 후 따뜻한 커피와 교제",
+          imageUrl: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=900&q=80",
+          description: "한 주간의 삶을 나누며 서로를 격려하는 소중한 공동체의 시간입니다."
+        },
+        {
+          date: "2026.11.22",
+          title: "금요회복예배 기도의 자리",
+          imageUrl: "https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&w=900&q=80",
+          description: "금요일 밤, 지친 마음을 주님 앞에 내려놓고 깊은 회복을 누렸습니다."
+        },
+        {
+          date: "2026.11.15",
+          title: "가을빛이 머문 동백의 오후",
+          imageUrl: "https://images.unsplash.com/photo-1490730141103-6cac27aaab94?auto=format&fit=crop&w=900&q=80",
+          description: "계절의 변화 속에서도 변함없이 우리를 이끄시는 주님의 은혜를 기억합니다."
+        },
+        {
+          date: "2026.11.08",
+          title: "함께 세워가는 더 처치 공동체",
+          imageUrl: "https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&w=900&q=80",
+          description: "작은 섬김과 기도가 모여 따뜻한 교회를 만들어 갑니다."
+        }
+      ]
+    };
+
+    // 현재 화면에 렌더링된 데이터 상태
+    let appData = {
+      sermons: [],
+      bulletins: [],
+      albums: []
+    };
+
+    // =========================================================================
+    // 유틸리티 함수: YouTube ID 추출, Google Drive 이미지 변환, 줄바꿈 처리
+    // =========================================================================
+
+    /**
+     * 다양한 형태의 유튜브 URL에서 11자리 영상 ID를 추출합니다.
+     * 지원: youtube.com/watch?v=, youtu.be/, youtube.com/shorts/, youtube.com/embed/
+     */
+    function getYoutubeId(url) {
+      if (!url || typeof url !== 'string') return null;
+      const trimmed = url.trim();
+      const regex = /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
+      const match = trimmed.match(regex);
+      return match ? match[1] : null;
+    }
+
+    /**
+     * 구글 드라이브 공유 링크를 웹사이트에서 바로 표시되는 이미지 URL로 자동 변환합니다.
+     * 지원: drive.google.com/file/d/{ID}/..., drive.google.com/open?id={ID}, ...id={ID}
+     */
+    function formatImageUrl(url) {
+      if (!url || typeof url !== 'string') return '';
+      const trimmed = url.trim();
+      if (!trimmed) return '';
+
+      if (trimmed.includes('drive.google.com')) {
+        const fileMatch = trimmed.match(/\/d\/([a-zA-Z0-9_-]+)/);
+        const idMatch = trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+        const fileId = fileMatch ? fileMatch[1] : (idMatch ? idMatch[1] : null);
+        if (fileId) {
+          return `https://lh3.googleusercontent.com/d/${fileId}`;
+        }
+      }
+      return trimmed;
+    }
+
+    /**
+     * HTML 이스케이프 및 줄바꿈(\n -> <br>) 변환
+     */
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatMultiline(str) {
+      if (!str) return '';
+      return escapeHtml(str).replace(/\r?\n/g, '<br />');
+    }
+
+    /**
+     * 날짜 표시 포맷 정리 (ISO 날짜 등이 들어와도 YYYY.MM.DD로 깔끔하게 변환)
+     */
+    function formatDate(val) {
+      if (!val) return '';
+      const str = String(val).trim();
+      if (/^\d{4}-\d{2}-\d{2}T/.test(str)) {
+        const d = new Date(str);
+        if (!isNaN(d.getTime())) {
+          const y = d.getFullYear();
+          const m = String(d.getMonth() + 1).padStart(2, '0');
+          const day = String(d.getDate()).padStart(2, '0');
+          return `${y}.${m}.${day}`;
+        }
+      }
+      return str.replace(/-/g, '.');
+    }
+
+    // =========================================================================
+    // 로딩 스켈레톤 UI
+    // =========================================================================
+    function renderLoadingSkeletons() {
+      document.getElementById('featuredSermonContainer').innerHTML = `
+        <div class="rounded-3xl border border-hairline bg-surface p-8 animate-pulse grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div class="lg:col-span-6 h-60 rounded-2xl bg-stoneSoft"></div>
+          <div class="lg:col-span-6 space-y-4 py-4">
+            <div class="h-3 w-32 bg-stoneSoft rounded"></div>
+            <div class="h-7 w-3/4 bg-stoneSoft rounded"></div>
+            <div class="h-4 w-1/2 bg-stoneSoft rounded"></div>
+            <div class="h-16 w-full bg-stoneSoft rounded"></div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('sermonGridContainer').innerHTML = [1, 2, 3].map(() => `
+        <div class="rounded-2xl border border-hairline bg-surface p-6 animate-pulse space-y-4">
+          <div class="h-36 rounded-xl bg-stoneSoft"></div>
+          <div class="h-3 w-24 bg-stoneSoft rounded"></div>
+          <div class="h-5 w-4/5 bg-stoneSoft rounded"></div>
+        </div>
+      `).join('');
+
+      document.getElementById('bulletinGridContainer').innerHTML = [1, 2, 3, 4].map(() => `
+        <div class="rounded-2xl border border-hairline bg-bgBase p-6 animate-pulse space-y-4">
+          <div class="h-3 w-20 bg-stoneSoft rounded"></div>
+          <div class="h-5 w-3/4 bg-stoneSoft rounded"></div>
+          <div class="h-10 w-full bg-stoneSoft rounded"></div>
+        </div>
+      `).join('');
+
+      document.getElementById('albumGridContainer').innerHTML = [1, 2, 3].map(() => `
+        <div class="rounded-2xl border border-hairline bg-surface overflow-hidden animate-pulse">
+          <div class="aspect-[4/3] bg-stoneSoft"></div>
+          <div class="p-5 space-y-2">
+            <div class="h-4 w-2/3 bg-stoneSoft rounded"></div>
+            <div class="h-3 w-1/2 bg-stoneSoft rounded"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 섹션별 렌더링 함수
+    // =========================================================================
+    function renderSermons() {
+      const list = appData.sermons || [];
+      const featuredEl = document.getElementById('featuredSermonContainer');
+      const gridEl = document.getElementById('sermonGridContainer');
+
+      if (list.length === 0) {
+        featuredEl.innerHTML = `<p class="text-sm text-muted py-8 text-center">등록된 설교가 없습니다.</p>`;
+        gridEl.innerHTML = '';
+        return;
+      }
+
+      const first = list[0];
+      const firstYtId = getYoutubeId(first.youtubeUrl);
+      const firstThumb = firstYtId ? `https://img.youtube.com/vi/${firstYtId}/hqdefault.jpg` : '';
+
+      featuredEl.innerHTML = `
+        <article onclick="openSermonModal(0)" class="group cursor-pointer rounded-3xl border border-hairline bg-surface overflow-hidden grid grid-cols-1 lg:grid-cols-12 hover:border-stoneAccent/70 transition-all shadow-[0_2px_16px_rgba(31,30,28,0.02)]">
+          <div class="lg:col-span-6 min-h-[250px] sm:min-h-[300px] bg-stoneSoft relative flex items-center justify-center overflow-hidden">
+            ${firstThumb
+              ? `<img src="${firstThumb}" alt="${escapeHtml(first.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'" />`
+              : `<div class="absolute inset-0 bg-gradient-to-br from-[#EFECE6] via-[#E5DFD6] to-[#D6CCC0]"></div>`
+            }
+            <div class="absolute inset-0 bg-ink/15 group-hover:bg-ink/25 transition-colors"></div>
+            <span class="absolute top-5 left-5 px-3 py-1 rounded-full bg-surface/90 backdrop-blur-sm text-[11px] font-semibold tracking-wider uppercase text-ink">
+              Latest Sermon
+            </span>
+            <div class="relative z-10 w-16 h-16 rounded-full bg-surface/95 text-ink flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+              <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 p-7 sm:p-10 flex flex-col justify-center">
+            <p class="text-xs font-medium text-stoneAccent mb-2.5">
+              ${escapeHtml(formatDate(first.date))} · ${escapeHtml(first.preacher || '최승원 목사')}
+            </p>
+            <h3 class="font-editorial text-2xl sm:text-3xl font-medium text-ink leading-snug mb-3 group-hover:text-stoneAccent transition-colors">
+              ${escapeHtml(first.title)}
+            </h3>
+            <p class="text-sm font-medium text-muted mb-4">${escapeHtml(first.scripture)}</p>
+            <p class="text-sm text-muted leading-relaxed line-clamp-3 mb-7">${escapeHtml(first.summary)}</p>
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-ink group-hover:text-stoneAccent transition-colors">
+              설교 영상 및 요약 보기
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </span>
+          </div>
+        </article>
+      `;
+
+      const recent = list.slice(1, 7);
+      gridEl.innerHTML = recent.map((s, idx) => {
+        const realIdx = idx + 1;
+        const ytId = getYoutubeId(s.youtubeUrl);
+        const thumb = ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : '';
+
+        return `
+          <article onclick="openSermonModal(${realIdx})" class="group cursor-pointer bg-surface border border-hairline rounded-2xl p-6 hover:border-stoneAccent/70 transition-all flex flex-col justify-between">
+            <div>
+              <div class="h-40 rounded-xl bg-stoneSoft mb-5 relative overflow-hidden flex items-center justify-center">
+                ${thumb
+                  ? `<img src="${thumb}" alt="${escapeHtml(s.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'" />`
+                  : `<div class="absolute inset-0 bg-gradient-to-br from-[#F2EFEA] to-[#E2DBD1]"></div>`
+                }
+                <div class="relative z-10 w-11 h-11 rounded-full bg-surface/90 text-ink flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform">
+                  <svg class="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </div>
+              </div>
+              <p class="text-xs font-medium text-stoneAccent mb-1.5">${escapeHtml(formatDate(s.date))}</p>
+              <h4 class="font-editorial text-lg font-medium text-ink leading-snug mb-2 group-hover:text-stoneAccent transition-colors">
+                ${escapeHtml(s.title)}
+              </h4>
+              <p class="text-xs text-muted">${escapeHtml(s.scripture)}</p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-hairline flex items-center justify-between text-xs text-muted">
+              <span>${escapeHtml(s.preacher || '최승원 목사')}</span>
+              <span class="text-ink font-medium group-hover:text-stoneAccent">보기 →</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderBulletins() {
+      const list = appData.bulletins || [];
+      const container = document.getElementById('bulletinGridContainer');
+
+      if (list.length === 0) {
+        container.innerHTML = `<p class="col-span-full text-sm text-muted py-8 text-center">등록된 주보가 없습니다.</p>`;
+        return;
+      }
+
+      container.innerHTML = list.slice(0, 8).map((b, idx) => `
+        <article onclick="openBulletinModal(${idx})" class="group cursor-pointer bg-bgBase border border-hairline rounded-2xl p-6 hover:border-stoneAccent/70 hover:bg-surface transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-medium text-stoneAccent">${escapeHtml(formatDate(b.date))}</span>
+              ${idx === 0 ? '<span class="px-2 py-0.5 rounded-full bg-stoneSoft text-stoneAccent text-[10px] font-semibold tracking-wider">NEW</span>' : ''}
+            </div>
+            <h3 class="font-editorial text-base font-medium text-ink leading-snug mb-3 group-hover:text-stoneAccent transition-colors">
+              ${escapeHtml(b.title)}
+            </h3>
+            <p class="text-xs text-muted line-clamp-2 leading-relaxed">
+              ${escapeHtml((b.news || b.order || '').replace(/\n/g, ' '))}
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-hairline flex items-center justify-between text-xs font-medium text-ink group-hover:text-stoneAccent">
+            <span>주보 열기</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+            </svg>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderAlbums() {
+      const list = appData.albums || [];
+      const container = document.getElementById('albumGridContainer');
+
+      if (list.length === 0) {
+        container.innerHTML = `<p class="col-span-full text-sm text-muted py-8 text-center">등록된 앨범 사진이 없습니다.</p>`;
+        return;
+      }
+
+      container.innerHTML = list.slice(0, 9).map((a, idx) => {
+        const imgSrc = formatImageUrl(a.imageUrl);
+        return `
+          <article onclick="openAlbumModal(${idx})" class="group cursor-pointer rounded-2xl overflow-hidden border border-hairline bg-surface hover:border-stoneAccent/70 transition-all">
+            <div class="aspect-[4/3] bg-stoneSoft relative overflow-hidden">
+              ${imgSrc
+                ? `<img src="${imgSrc}" alt="${escapeHtml(a.title)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/800x600/F2EFEA/8C7A6B?text=THE+CHURCH'" />`
+                : `<div class="w-full h-full flex items-center justify-center text-xs text-stoneAccent">THE CHURCH</div>`
+              }
+            </div>
+            <div class="p-5">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <h4 class="text-sm font-medium text-ink group-hover:text-stoneAccent transition-colors truncate">
+                  ${escapeHtml(a.title)}
+                </h4>
+                <span class="text-[11px] text-muted shrink-0">${escapeHtml(formatDate(a.date))}</span>
+              </div>
+              <p class="text-xs text-muted line-clamp-1">${escapeHtml(a.description)}</p>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 모달 제어 함수
+    // =========================================================================
+    function openSermonModal(idx) {
+      const s = appData.sermons[idx];
+      if (!s) return;
+
+      const ytId = getYoutubeId(s.youtubeUrl);
+      const videoBlock = ytId
+        ? `<div class="aspect-video rounded-2xl overflow-hidden bg-ink">
+             <iframe
+               class="w-full h-full"
+               src="https://www.youtube.com/embed/${ytId}?rel=0"
+               title="${escapeHtml(s.title)}"
+               frameborder="0"
+               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+               allowfullscreen
+             ></iframe>
+           </div>`
+        : `<div class="aspect-video rounded-2xl bg-gradient-to-br from-[#F2EFEA] to-[#E2DBD1] flex flex-col items-center justify-center p-6 text-center">
+             <div class="w-14 h-14 rounded-full bg-surface/90 text-stoneAccent flex items-center justify-center mb-3 shadow-sm">
+               <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+               </svg>
+             </div>
+             <p class="text-xs font-medium text-muted">유튜브 링크가 등록되면 이곳에 설교 영상이 재생됩니다.</p>
+           </div>`;
+
+      document.getElementById('sermonModalBody').innerHTML = `
+        ${videoBlock}
+        <div class="space-y-2">
+          <p class="text-xs font-medium text-stoneAccent">${escapeHtml(formatDate(s.date))} · ${escapeHtml(s.preacher || '최승원 목사')}</p>
+          <h3 class="font-editorial text-2xl font-medium text-ink leading-snug">${escapeHtml(s.title)}</h3>
+          <p class="text-sm font-medium text-muted">본문: ${escapeHtml(s.scripture)}</p>
+        </div>
+        ${s.summary
+          ? `<div class="p-5 rounded-2xl bg-bgBase border border-hairline text-sm text-ink/90 leading-relaxed">
+               ${formatMultiline(s.summary)}
+             </div>`
+          : ''
+        }
+      `;
+      document.getElementById('sermonModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeSermonModal() {
+      // 유튜브 재생 중지를 위해 본문 비우기
+      document.getElementById('sermonModalBody').innerHTML = '';
+      closeModal('sermonModal');
+    }
+
+    function openBulletinModal(idx) {
+      const b = appData.bulletins[idx];
+      if (!b) return;
+
+      const imgSrc = formatImageUrl(b.imageUrl);
+
+      document.getElementById('bulletinModalBody').innerHTML = `
+        <div class="text-center pb-5 border-b border-hairline">
+          <p class="text-[11px] font-semibold tracking-[0.22em] uppercase text-stoneAccent mb-1.5">THE CHURCH WEEKLY</p>
+          <h3 class="font-editorial text-2xl font-medium text-ink mb-1">${escapeHtml(b.title)}</h3>
+          <p class="text-xs text-muted">${escapeHtml(formatDate(b.date))}</p>
+        </div>
+
+        ${imgSrc
+          ? `<div class="rounded-2xl overflow-hidden border border-hairline bg-bgBase">
+               <img src="${imgSrc}" alt="${escapeHtml(b.title)}" class="w-full h-auto object-contain" onerror="this.parentElement.style.display='none'" />
+             </div>`
+          : ''
+        }
+
+        ${b.order
+          ? `<div>
+               <h4 class="text-xs font-semibold uppercase tracking-wider text-stoneAccent mb-3">예배 순서</h4>
+               <div class="p-5 rounded-2xl bg-bgBase border border-hairline text-sm text-ink/90 leading-loose">
+                 ${formatMultiline(b.order)}
+               </div>
+             </div>`
+          : ''
+        }
+
+        ${b.news
+          ? `<div>
+               <h4 class="text-xs font-semibold uppercase tracking-wider text-stoneAccent mb-3">교회 소식</h4>
+               <div class="p-5 rounded-2xl bg-bgBase border border-hairline text-sm text-ink/90 leading-relaxed">
+                 ${formatMultiline(b.news)}
+               </div>
+             </div>`
+          : ''
+        }
+
+        <div class="pt-2 flex justify-center">
+          <button onclick="closeModal('bulletinModal')" class="px-7 py-2.5 rounded-full bg-ink hover:bg-stoneHover text-white text-xs font-medium transition-colors">
+            닫기
+          </button>
+        </div>
+      `;
+      document.getElementById('bulletinModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function openAlbumModal(idx) {
+      const a = appData.albums[idx];
+      if (!a) return;
+
+      const imgSrc = formatImageUrl(a.imageUrl);
+      document.getElementById('albumModalDate').textContent = formatDate(a.date);
+      document.getElementById('albumModalBody').innerHTML = `
+        <div class="rounded-2xl overflow-hidden bg-stoneSoft">
+          ${imgSrc
+            ? `<img src="${imgSrc}" alt="${escapeHtml(a.title)}" class="w-full max-h-[60vh] object-contain mx-auto" onerror="this.src='https://placehold.co/900x600/F2EFEA/8C7A6B?text=THE+CHURCH'" />`
+            : `<div class="h-64 flex items-center justify-center text-sm text-stoneAccent">THE CHURCH</div>`
+          }
+        </div>
+        <div class="pt-1">
+          <h3 class="font-editorial text-xl font-medium text-ink mb-1.5">${escapeHtml(a.title)}</h3>
+          <p class="text-sm text-muted leading-relaxed">${formatMultiline(a.description)}</p>
+        </div>
+      `;
+      document.getElementById('albumModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function closeModalOnBackdrop(e, id) {
+      if (e.target.id === id) {
+        if (id === 'sermonModal') closeSermonModal();
+        else closeModal(id);
+      }
+    }
+
+    // =========================================================================
+    // 모바일 메뉴, 주소 복사, 토스트 알림
+    // =========================================================================
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const openIcon = document.getElementById('menuIconOpen');
+      const closeIcon = document.getElementById('menuIconClose');
+      const isHidden = menu.classList.contains('hidden');
+
+      menu.classList.toggle('hidden');
+      openIcon.classList.toggle('hidden', isHidden);
+      closeIcon.classList.toggle('hidden', !isHidden);
+    }
+
+    function closeMobileMenu() {
+      document.getElementById('mobileMenu').classList.add('hidden');
+      document.getElementById('menuIconOpen').classList.remove('hidden');
+      document.getElementById('menuIconClose').classList.add('hidden');
+    }
+
+    function copyAddress() {
+      const address = "경기도 용인시 기흥구 동백중앙로 205 미도타운 203호";
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = address;
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast('교회 주소가 복사되었습니다.');
+      } catch (err) {
+        showToast('주소 복사에 실패했습니다. 직접 선택해 복사해 주세요.');
+      }
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 2800);
+    }
+
+    // ESC 키로 열려있는 모달 닫기
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!document.getElementById('sermonModal').classList.contains('hidden')) closeSermonModal();
+        if (!document.getElementById('bulletinModal').classList.contains('hidden')) closeModal('bulletinModal');
+        if (!document.getElementById('albumModal').classList.contains('hidden')) closeModal('albumModal');
+      }
+    });
+
+    // =========================================================================
+    // 데이터 초기화 및 Google Sheets Fetch
+    // =========================================================================
+    async function initChurchData() {
+      const url = (GOOGLE_SCRIPT_URL || '').trim();
+
+      if (!url) {
+        appData = FALLBACK_DATA;
+        renderSermons();
+        renderBulletins();
+        renderAlbums();
+        return;
+      }
+
+      renderLoadingSkeletons();
+
+      try {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error('Network response was not ok');
+        const json = await response.json();
+
+        appData = {
+          sermons: Array.isArray(json.sermons) && json.sermons.length > 0 ? json.sermons : FALLBACK_DATA.sermons,
+          bulletins: Array.isArray(json.bulletins) && json.bulletins.length > 0 ? json.bulletins : FALLBACK_DATA.bulletins,
+          albums: Array.isArray(json.albums) && json.albums.length > 0 ? json.albums : FALLBACK_DATA.albums,
+        };
+      } catch (error) {
+        console.warn('구글 시트 데이터를 불러오지 못해 기본 데이터를 표시합니다:', error);
+        appData = FALLBACK_DATA;
+      }
+
+      renderSermons();
+      renderBulletins();
+      renderAlbums();
+    }
+
+    window.addEventListener('DOMContentLoaded', initChurchData);
+  </script>
+</body>
+</html>
