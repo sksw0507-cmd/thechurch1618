@@ -9,30 +9,28 @@
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Fonts: Noto Serif KR & Noto Sans KR -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Pretendard 웹폰트 (모바일 최적화 가독성) -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            bgWarm: '#FAF8F5',
+            bgWarm: '#FAFAF9',
             surface: '#FFFFFF',
-            brand: '#85583F',
-            brandHover: '#6E4732',
-            sand: '#CFAF88',
-            beige: '#E5D7C1',
-            beigeSoft: '#F3ECE2',
-            ink: '#2A2421',
-            muted: '#6B625C',
-            hairline: '#E8E0D5',
+            brand: '#C46A38',
+            brandHover: '#A85629',
+            sand: '#F0B88A',
+            beige: '#FDE8D7',
+            beigeSoft: '#FFF5EC',
+            ink: '#1F2937',
+            muted: '#64748B',
+            hairline: '#E5E7EB',
           },
           fontFamily: {
-            sans: ['"Noto Sans KR"', 'sans-serif'],
-            serif: ['"Noto Serif KR"', 'serif'],
+            sans: ['"Pretendard Variable"', 'Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+            serif: ['"Pretendard Variable"', 'Pretendard', 'sans-serif'],
           },
         },
       },
@@ -41,34 +39,34 @@
 
   <style>
     body {
-      background-color: #FAF8F5;
-      color: #2A2421;
-      font-family: 'Noto Sans KR', sans-serif;
+      background-color: #FAFAF9;
+      color: #1F2937;
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
       word-break: keep-all;
+      line-height: 1.65;
     }
 
     .font-editorial {
-      font-family: 'Noto Serif KR', serif;
+      font-family: "Pretendard Variable", Pretendard, sans-serif;
+      letter-spacing: -0.025em;
     }
 
-    /* Subtle scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
     }
     ::-webkit-scrollbar-track {
-      background: #FAF8F5;
+      background: #FAFAF9;
     }
     ::-webkit-scrollbar-thumb {
-      background: #D6C7B6;
+      background: #D1D5DB;
       border-radius: 9999px;
     }
 
-    /* Modal & Section animations */
     @keyframes modalFadeIn {
       from {
         opacity: 0;
-        transform: translateY(10px) scale(0.99);
+        transform: translateY(12px) scale(0.98);
       }
       to {
         opacity: 1;
@@ -76,13 +74,13 @@
       }
     }
     .modal-enter {
-      animation: modalFadeIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: modalFadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     @keyframes fadeUp {
       from {
         opacity: 0;
-        transform: translateY(12px);
+        transform: translateY(14px);
       }
       to {
         opacity: 1;
@@ -90,223 +88,212 @@
       }
     }
     .fade-up {
-      animation: fadeUp 0.65s ease-out forwards;
+      animation: fadeUp 0.55s ease-out forwards;
     }
   </style>
 </head>
 <body class="bg-bgWarm text-ink selection:bg-beige selection:text-ink">
 
   <!-- ==================== 1. 상단 네비게이션 바 (Sticky) ==================== -->
-  <header class="sticky top-0 z-40 bg-surface/90 backdrop-blur-md border-b border-hairline">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between">
-      <!-- 가로형 로고 (logo-header.png 우선 로드, 미존재 시 인라인 SVG 자동 표시) -->
+  <header class="sticky top-0 z-40 bg-surface/85 backdrop-blur-lg border-b border-hairline/80">
+    <div class="max-w-5xl mx-auto px-5 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between">
+      <!-- 가로형 로고 -->
       <a href="#top" class="flex items-center group" aria-label="기독교대한감리회 그교회 홈">
         <img
           src="logo-header.png"
           alt="기독교대한감리회 그교회"
-          class="h-9 sm:h-11 w-auto object-contain"
+          class="h-8 sm:h-10 w-auto object-contain"
           onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
         />
         <!-- 인라인 SVG 가로형 로고 폴백 -->
-        <div class="hidden flex items-center gap-3">
-          <svg class="h-8 sm:h-9 w-auto" viewBox="0 0 110 68" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <!-- 십자가 -->
-            <rect x="59" y="4" width="3.5" height="30" rx="0.8" fill="#85583F" />
-            <rect x="49.5" y="13" width="22.5" height="3.5" rx="0.8" fill="#85583F" />
-            <!-- 바위/산 폴리곤 구성 -->
-            <path d="M6 62L36 39C37.5 37.8 39.6 38 40.8 39.4L44 43.2C45.2 44.6 45 46.7 43.6 47.9L27 62H6Z" fill="#85583F" />
-            <path d="M31 62L45.5 49.5C47 48.2 49.2 48.2 50.6 49.5L63.5 62H31Z" fill="#CFAF88" />
-            <path d="M40.5 36L46.5 30.8C48 29.5 50.2 29.7 51.4 31.2L56.5 37.5C57.5 38.7 57.8 40.3 57.2 41.8L55.2 47.5L40.5 36Z" fill="#CFAF88" />
-            <path d="M49 27.5L53.5 23.5C55 22.2 57.2 22.4 58.5 23.8L61.2 26.8C62.4 28.2 62.2 30.3 60.8 31.5L57 34.8L49 27.5Z" fill="#E5D7C1" />
-            <path d="M58.5 62L55 43.5C54.6 41.5 55.3 39.5 56.8 38.2L60.2 35.2C61.8 33.8 64.2 33.9 65.7 35.4L92 62H58.5Z" fill="#85583F" />
-            <path d="M96 62L71.5 37.5C70 36 70 33.6 71.5 32.1L74.5 29.1C76 27.6 78.4 27.6 79.9 29.1L107 56.2V62H96Z" fill="#CFAF88" />
+        <div class="hidden flex items-center gap-2.5">
+          <svg class="h-8 w-auto" viewBox="0 0 110 68" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="59" y="4" width="3.5" height="30" rx="0.8" fill="#C46A38" />
+            <rect x="49.5" y="13" width="22.5" height="3.5" rx="0.8" fill="#C46A38" />
+            <path d="M6 62L36 39C37.5 37.8 39.6 38 40.8 39.4L44 43.2C45.2 44.6 45 46.7 43.6 47.9L27 62H6Z" fill="#C46A38" />
+            <path d="M31 62L45.5 49.5C47 48.2 49.2 48.2 50.6 49.5L63.5 62H31Z" fill="#F0B88A" />
+            <path d="M40.5 36L46.5 30.8C48 29.5 50.2 29.7 51.4 31.2L56.5 37.5C57.5 38.7 57.8 40.3 57.2 41.8L55.2 47.5L40.5 36Z" fill="#F0B88A" />
+            <path d="M49 27.5L53.5 23.5C55 22.2 57.2 22.4 58.5 23.8L61.2 26.8C62.4 28.2 62.2 30.3 60.8 31.5L57 34.8L49 27.5Z" fill="#FDE8D7" />
+            <path d="M58.5 62L55 43.5C54.6 41.5 55.3 39.5 56.8 38.2L60.2 35.2C61.8 33.8 64.2 33.9 65.7 35.4L92 62H58.5Z" fill="#C46A38" />
+            <path d="M96 62L71.5 37.5C70 36 70 33.6 71.5 32.1L74.5 29.1C76 27.6 78.4 27.6 79.9 29.1L107 56.2V62H96Z" fill="#F0B88A" />
           </svg>
           <div class="flex flex-col leading-none">
-            <span class="font-editorial text-lg sm:text-xl font-bold tracking-tight text-brand">The Church</span>
-            <span class="text-[10px] sm:text-[11px] font-medium tracking-[0.06em] text-brand/90 mt-1">기독교대한감리회 그교회</span>
+            <span class="text-lg font-extrabold tracking-tight text-ink">그교회</span>
+            <span class="text-[11px] font-medium text-muted mt-0.5">The Church</span>
           </div>
         </div>
       </a>
 
       <!-- 데스크톱 메뉴 -->
-      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-muted">
-        <a href="#vision" class="hover:text-brand transition-colors">비전</a>
-        <a href="#sermons" class="hover:text-brand transition-colors">설교</a>
-        <a href="#bulletins" class="hover:text-brand transition-colors">주보</a>
-        <a href="#albums" class="hover:text-brand transition-colors">앨범</a>
-        <a href="#info" class="hover:text-brand transition-colors">예배·오시는 길</a>
+      <nav class="hidden md:flex items-center gap-1.5 text-[15px] font-semibold text-muted">
+        <a href="#vision" class="px-3.5 py-2 rounded-full hover:bg-beigeSoft hover:text-brand transition-colors">비전</a>
+        <a href="#sermons" class="px-3.5 py-2 rounded-full hover:bg-beigeSoft hover:text-brand transition-colors">설교</a>
+        <a href="#bulletins" class="px-3.5 py-2 rounded-full hover:bg-beigeSoft hover:text-brand transition-colors">주보</a>
+        <a href="#albums" class="px-3.5 py-2 rounded-full hover:bg-beigeSoft hover:text-brand transition-colors">앨범</a>
+        <a href="#info" class="ml-2 px-4 py-2 rounded-full bg-beigeSoft text-brand hover:bg-beige transition-colors">예배·오시는 길</a>
       </nav>
 
       <!-- 모바일 햄버거 버튼 -->
       <button
         id="mobileMenuBtn"
         onclick="toggleMobileMenu()"
-        class="md:hidden p-2 -mr-2 rounded-lg text-ink hover:bg-beigeSoft transition-colors"
+        class="md:hidden p-2.5 -mr-2 rounded-xl text-ink hover:bg-beigeSoft transition-colors"
         aria-label="메뉴 열기"
       >
-        <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+        <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
         </svg>
-        <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+        <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
         </svg>
       </button>
     </div>
 
     <!-- 모바일 슬라이드 다운 메뉴 -->
-    <div id="mobileMenu" class="hidden md:hidden bg-surface border-b border-hairline px-6 py-4 space-y-1 text-sm font-medium text-muted">
-      <a href="#vision" onclick="closeMobileMenu()" class="block py-3 border-b border-hairline/60 hover:text-brand">비전</a>
-      <a href="#sermons" onclick="closeMobileMenu()" class="block py-3 border-b border-hairline/60 hover:text-brand">설교</a>
-      <a href="#bulletins" onclick="closeMobileMenu()" class="block py-3 border-b border-hairline/60 hover:text-brand">주보</a>
-      <a href="#albums" onclick="closeMobileMenu()" class="block py-3 border-b border-hairline/60 hover:text-brand">앨범</a>
-      <a href="#info" onclick="closeMobileMenu()" class="block py-3 hover:text-brand">예배·오시는 길</a>
+    <div id="mobileMenu" class="hidden md:hidden bg-surface border-b border-hairline px-5 py-3 space-y-1 text-[15px] font-semibold text-ink shadow-sm">
+      <a href="#vision" onclick="closeMobileMenu()" class="block px-3 py-3 rounded-xl hover:bg-beigeSoft hover:text-brand transition-colors">비전</a>
+      <a href="#sermons" onclick="closeMobileMenu()" class="block px-3 py-3 rounded-xl hover:bg-beigeSoft hover:text-brand transition-colors">설교</a>
+      <a href="#bulletins" onclick="closeMobileMenu()" class="block px-3 py-3 rounded-xl hover:bg-beigeSoft hover:text-brand transition-colors">주보</a>
+      <a href="#albums" onclick="closeMobileMenu()" class="block px-3 py-3 rounded-xl hover:bg-beigeSoft hover:text-brand transition-colors">앨범</a>
+      <a href="#info" onclick="closeMobileMenu()" class="block px-3 py-3 rounded-xl bg-beigeSoft/70 text-brand">예배·오시는 길</a>
     </div>
   </header>
 
   <main id="top">
     <!-- ==================== 2. 히어로 섹션 ==================== -->
-    <section class="pt-20 pb-24 sm:pt-28 sm:pb-32 px-5 sm:px-8 fade-up">
-      <div class="max-w-4xl mx-auto text-center">
-        <!-- 세로형 엠블럼/로고 (logo-vertical.png 우선 로드, 미존재 시 인라인 SVG 자동 표시) -->
-        <div class="flex justify-center mb-8">
+    <section class="relative overflow-hidden bg-gradient-to-b from-beigeSoft/80 via-surface to-bgWarm pt-14 pb-20 sm:pt-24 sm:pb-28 px-5 sm:px-6 fade-up">
+      <div class="max-w-3xl mx-auto text-center">
+        <!-- 세로형 엠블럼/로고 -->
+        <div class="flex justify-center mb-6">
           <img
             src="logo-vertical.png"
             alt="그교회 로고"
-            class="h-28 sm:h-36 w-auto object-contain"
+            class="h-24 sm:h-32 w-auto object-contain"
             onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
           />
-          <!-- 인라인 SVG 세로형 엠블럼 폴백 -->
           <div class="hidden flex flex-col items-center">
-            <svg class="h-16 sm:h-20 w-auto mb-3" viewBox="0 0 110 68" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <rect x="59" y="4" width="3.5" height="30" rx="0.8" fill="#85583F" />
-              <rect x="49.5" y="13" width="22.5" height="3.5" rx="0.8" fill="#85583F" />
-              <path d="M6 62L36 39C37.5 37.8 39.6 38 40.8 39.4L44 43.2C45.2 44.6 45 46.7 43.6 47.9L27 62H6Z" fill="#85583F" />
-              <path d="M31 62L45.5 49.5C47 48.2 49.2 48.2 50.6 49.5L63.5 62H31Z" fill="#CFAF88" />
-              <path d="M40.5 36L46.5 30.8C48 29.5 50.2 29.7 51.4 31.2L56.5 37.5C57.5 38.7 57.8 40.3 57.2 41.8L55.2 47.5L40.5 36Z" fill="#CFAF88" />
-              <path d="M49 27.5L53.5 23.5C55 22.2 57.2 22.4 58.5 23.8L61.2 26.8C62.4 28.2 62.2 30.3 60.8 31.5L57 34.8L49 27.5Z" fill="#E5D7C1" />
-              <path d="M58.5 62L55 43.5C54.6 41.5 55.3 39.5 56.8 38.2L60.2 35.2C61.8 33.8 64.2 33.9 65.7 35.4L92 62H58.5Z" fill="#85583F" />
-              <path d="M96 62L71.5 37.5C70 36 70 33.6 71.5 32.1L74.5 29.1C76 27.6 78.4 27.6 79.9 29.1L107 56.2V62H96Z" fill="#CFAF88" />
+            <svg class="h-16 sm:h-20 w-auto mb-2" viewBox="0 0 110 68" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="59" y="4" width="3.5" height="30" rx="0.8" fill="#C46A38" />
+              <rect x="49.5" y="13" width="22.5" height="3.5" rx="0.8" fill="#C46A38" />
+              <path d="M6 62L36 39C37.5 37.8 39.6 38 40.8 39.4L44 43.2C45.2 44.6 45 46.7 43.6 47.9L27 62H6Z" fill="#C46A38" />
+              <path d="M31 62L45.5 49.5C47 48.2 49.2 48.2 50.6 49.5L63.5 62H31Z" fill="#F0B88A" />
+              <path d="M40.5 36L46.5 30.8C48 29.5 50.2 29.7 51.4 31.2L56.5 37.5C57.5 38.7 57.8 40.3 57.2 41.8L55.2 47.5L40.5 36Z" fill="#F0B88A" />
+              <path d="M49 27.5L53.5 23.5C55 22.2 57.2 22.4 58.5 23.8L61.2 26.8C62.4 28.2 62.2 30.3 60.8 31.5L57 34.8L49 27.5Z" fill="#FDE8D7" />
+              <path d="M58.5 62L55 43.5C54.6 41.5 55.3 39.5 56.8 38.2L60.2 35.2C61.8 33.8 64.2 33.9 65.7 35.4L92 62H58.5Z" fill="#C46A38" />
+              <path d="M96 62L71.5 37.5C70 36 70 33.6 71.5 32.1L74.5 29.1C76 27.6 78.4 27.6 79.9 29.1L107 56.2V62H96Z" fill="#F0B88A" />
             </svg>
-            <span class="font-editorial text-2xl sm:text-3xl font-bold tracking-tight text-brand leading-none">The Church</span>
           </div>
         </div>
 
-        <p class="text-xs sm:text-sm font-medium tracking-[0.2em] uppercase text-brand/85 mb-5">
-          기독교대한감리회 그교회 · THE CHURCH
-        </p>
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface border border-beige text-brand text-xs sm:text-sm font-semibold shadow-sm mb-6">
+          <span class="w-2 h-2 rounded-full bg-brand"></span>
+          <span>기독교대한감리회 그교회 · THE CHURCH</span>
+        </div>
 
-        <h1 class="font-editorial text-3xl sm:text-5xl lg:text-[52px] font-medium text-ink leading-[1.35] tracking-tight mb-6">
-          예수님이 주인 되시는 그교회
+        <h1 class="text-3xl sm:text-5xl font-extrabold text-ink leading-[1.3] tracking-tight mb-5">
+          예수님이 주인 되시는<br class="sm:hidden" /> <span class="text-brand">그교회</span>
         </h1>
 
-        <p class="text-base sm:text-lg text-muted font-light leading-relaxed max-w-xl mx-auto mb-10">
+        <p class="text-[16px] sm:text-lg text-muted font-normal leading-relaxed max-w-xl mx-auto mb-9">
           반석 위에 세워진 공동체로 모여 한 몸을 이루고,<br class="hidden sm:inline" />
           사랑과 평화의 복음을 아름다운 삶의 걸음으로 전합니다.
         </p>
 
         <!-- 바로가기 버튼 -->
-        <div class="flex flex-wrap items-center justify-center gap-3.5">
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
           <a
             href="#sermons"
-            class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-brand text-white text-sm font-medium hover:bg-brandHover transition-colors shadow-sm"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-brand text-white text-[15px] font-bold hover:bg-brandHover transition-all shadow-md shadow-brand/20"
           >
             <span>최신 설교 보기</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
             </svg>
           </a>
           <a
             href="#info"
-            class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-surface border border-hairline text-ink text-sm font-medium hover:border-brand hover:text-brand transition-colors"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-surface border border-hairline text-ink text-[15px] font-bold hover:border-brand hover:text-brand transition-all shadow-sm"
           >
-            <span>예배 안내</span>
+            <span>예배 시간 · 오시는 길</span>
           </a>
         </div>
       </div>
     </section>
 
     <!-- ==================== 3. 비전 섹션 (#vision) ==================== -->
-    <section id="vision" class="py-20 sm:py-24 px-5 sm:px-8 bg-surface border-y border-hairline">
-      <div class="max-w-6xl mx-auto">
-        <div class="max-w-2xl mb-14">
-          <p class="text-xs font-semibold tracking-[0.2em] uppercase text-brand mb-2.5">Our Vision</p>
-          <h2 class="font-editorial text-2xl sm:text-3xl font-medium text-ink leading-snug mb-3">
+    <section id="vision" class="py-16 sm:py-24 px-5 sm:px-6 bg-surface">
+      <div class="max-w-5xl mx-auto">
+        <div class="max-w-2xl mb-10 sm:mb-12">
+          <span class="inline-block px-3 py-1 rounded-full bg-beigeSoft text-brand text-xs font-bold tracking-wide mb-3">OUR VISION</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-ink leading-snug tracking-tight mb-3">
             그교회가 걸어가는 네 가지 비전
           </h2>
-          <p class="text-sm text-muted leading-relaxed">
+          <p class="text-[15px] text-muted leading-relaxed">
             마태복음 16장 18절의 고백 위에 세워진 기독교대한감리회 그교회는 말씀이 삶이 되는 공동체를 꿈꿉니다.
           </p>
         </div>
 
-        <!-- 2x2 미니멀 비전 카드 그리드 -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- 2x2 캐주얼 카드 그리드 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
           <!-- Vision 01 -->
-          <div class="p-7 sm:p-8 rounded-2xl bg-bgWarm border border-hairline hover:border-sand transition-colors flex flex-col justify-between">
+          <div class="p-6 sm:p-7 rounded-3xl bg-bgWarm border border-hairline/80 hover:border-sand hover:shadow-md transition-all flex flex-col justify-between">
             <div>
-              <div class="flex items-center justify-between gap-3 mb-5">
-                <span class="font-editorial text-sm font-semibold tracking-widest text-brand">01</span>
-                <span class="px-3 py-1 rounded-full bg-beigeSoft text-brand text-xs font-medium">마 16:18</span>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <span class="w-9 h-9 rounded-2xl bg-brand text-white text-sm font-extrabold flex items-center justify-center">01</span>
+                <span class="px-3 py-1 rounded-full bg-surface border border-hairline text-brand text-xs font-bold">마 16:18</span>
               </div>
-              <h3 class="font-editorial text-xl sm:text-[22px] font-medium text-ink leading-snug">
+              <h3 class="text-lg sm:text-xl font-bold text-ink leading-snug mb-2.5">
                 예수님이 주인 되시는 그교회
               </h3>
-            </div>
-            <div class="mt-6 pt-4 border-t border-hairline/80">
-              <p class="text-xs text-muted leading-relaxed">
+              <p class="text-[14px] sm:text-[15px] text-muted leading-relaxed">
                 사람의 뜻이 아닌 오직 예수 그리스도의 반석 위에 세워져 주님의 다스림을 구하는 공동체입니다.
               </p>
             </div>
           </div>
 
           <!-- Vision 02 -->
-          <div class="p-7 sm:p-8 rounded-2xl bg-bgWarm border border-hairline hover:border-sand transition-colors flex flex-col justify-between">
+          <div class="p-6 sm:p-7 rounded-3xl bg-bgWarm border border-hairline/80 hover:border-sand hover:shadow-md transition-all flex flex-col justify-between">
             <div>
-              <div class="flex items-center justify-between gap-3 mb-5">
-                <span class="font-editorial text-sm font-semibold tracking-widest text-brand">02</span>
-                <span class="px-3 py-1 rounded-full bg-beigeSoft text-brand text-xs font-medium">롬 12:5</span>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <span class="w-9 h-9 rounded-2xl bg-brand text-white text-sm font-extrabold flex items-center justify-center">02</span>
+                <span class="px-3 py-1 rounded-full bg-surface border border-hairline text-brand text-xs font-bold">롬 12:5</span>
               </div>
-              <h3 class="font-editorial text-xl sm:text-[22px] font-medium text-ink leading-snug">
+              <h3 class="text-lg sm:text-xl font-bold text-ink leading-snug mb-2.5">
                 예수님 안에서 한 몸임을 고백하는 그교회
               </h3>
-            </div>
-            <div class="mt-6 pt-4 border-t border-hairline/80">
-              <p class="text-xs text-muted leading-relaxed">
+              <p class="text-[14px] sm:text-[15px] text-muted leading-relaxed">
                 서로 다른 지체가 그리스도 안에서 하나로 연결되어 함께 울고 함께 기뻐하는 믿음의 가족입니다.
               </p>
             </div>
           </div>
 
           <!-- Vision 03 -->
-          <div class="p-7 sm:p-8 rounded-2xl bg-bgWarm border border-hairline hover:border-sand transition-colors flex flex-col justify-between">
+          <div class="p-6 sm:p-7 rounded-3xl bg-bgWarm border border-hairline/80 hover:border-sand hover:shadow-md transition-all flex flex-col justify-between">
             <div>
-              <div class="flex items-center justify-between gap-3 mb-5">
-                <span class="font-editorial text-sm font-semibold tracking-widest text-brand">03</span>
-                <span class="px-3 py-1 rounded-full bg-beigeSoft text-brand text-xs font-medium">요 13:34~35</span>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <span class="w-9 h-9 rounded-2xl bg-brand text-white text-sm font-extrabold flex items-center justify-center">03</span>
+                <span class="px-3 py-1 rounded-full bg-surface border border-hairline text-brand text-xs font-bold">요 13:34~35</span>
               </div>
-              <h3 class="font-editorial text-xl sm:text-[22px] font-medium text-ink leading-snug">
+              <h3 class="text-lg sm:text-xl font-bold text-ink leading-snug mb-2.5">
                 사랑함으로 예수님의 제자임을 알리는 그교회
               </h3>
-            </div>
-            <div class="mt-6 pt-4 border-t border-hairline/80">
-              <p class="text-xs text-muted leading-relaxed">
+              <p class="text-[14px] sm:text-[15px] text-muted leading-relaxed">
                 말로만 전하는 신앙을 넘어 서로 사랑하는 구체적인 실천으로 주님의 제자 됨을 드러냅니다.
               </p>
             </div>
           </div>
 
           <!-- Vision 04 -->
-          <div class="p-7 sm:p-8 rounded-2xl bg-bgWarm border border-hairline hover:border-sand transition-colors flex flex-col justify-between">
+          <div class="p-6 sm:p-7 rounded-3xl bg-bgWarm border border-hairline/80 hover:border-sand hover:shadow-md transition-all flex flex-col justify-between">
             <div>
-              <div class="flex items-center justify-between gap-3 mb-5">
-                <span class="font-editorial text-sm font-semibold tracking-widest text-brand">04</span>
-                <span class="px-3 py-1 rounded-full bg-beigeSoft text-brand text-xs font-medium">사 52:7</span>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <span class="w-9 h-9 rounded-2xl bg-brand text-white text-sm font-extrabold flex items-center justify-center">04</span>
+                <span class="px-3 py-1 rounded-full bg-surface border border-hairline text-brand text-xs font-bold">사 52:7</span>
               </div>
-              <h3 class="font-editorial text-xl sm:text-[22px] font-medium text-ink leading-snug">
+              <h3 class="text-lg sm:text-xl font-bold text-ink leading-snug mb-2.5">
                 평화의 소식을 아름다운 삶의 걸음으로 전하는 그교회
               </h3>
-            </div>
-            <div class="mt-6 pt-4 border-t border-hairline/80">
-              <p class="text-xs text-muted leading-relaxed">
+              <p class="text-[14px] sm:text-[15px] text-muted leading-relaxed">
                 우리가 머무는 가정과 일터, 지역 사회 곳곳에 복음의 평화와 따뜻한 소망을 흘려보냅니다.
               </p>
             </div>
@@ -316,112 +303,115 @@
     </section>
 
     <!-- ==================== 4. 말씀 섹션 (#sermons) ==================== -->
-    <section id="sermons" class="py-20 sm:py-24 px-5 sm:px-8">
-      <div class="max-w-6xl mx-auto">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-12">
+    <section id="sermons" class="py-16 sm:py-24 px-5 sm:px-6 bg-bgWarm">
+      <div class="max-w-5xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-10">
           <div>
-            <p class="text-xs font-semibold tracking-[0.2em] uppercase text-brand mb-2">Worship & Word</p>
-            <h2 class="font-editorial text-2xl sm:text-3xl font-medium text-ink">말씀</h2>
+            <span class="inline-block px-3 py-1 rounded-full bg-beigeSoft text-brand text-xs font-bold tracking-wide mb-2.5">WORSHIP &amp; WORD</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">말씀</h2>
           </div>
-          <p class="text-xs text-muted">설교 카드를 클릭하시면 영상과 말씀 요약을 확인하실 수 있습니다.</p>
+          <p class="text-sm text-muted">설교 카드를 누르면 영상과 말씀 요약을 바로 볼 수 있어요.</p>
         </div>
 
         <!-- 3열 설교 카드 그리드 -->
-        <div id="sermonGridContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        <div id="sermonGridContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
       </div>
     </section>
 
     <!-- ==================== 5. 주보 섹션 (#bulletins) ==================== -->
-    <section id="bulletins" class="py-20 sm:py-24 px-5 sm:px-8 bg-surface border-y border-hairline">
-      <div class="max-w-6xl mx-auto">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-12">
+    <section id="bulletins" class="py-16 sm:py-24 px-5 sm:px-6 bg-surface">
+      <div class="max-w-5xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-10">
           <div>
-            <p class="text-xs font-semibold tracking-[0.2em] uppercase text-brand mb-2">Weekly Bulletin</p>
-            <h2 class="font-editorial text-2xl sm:text-3xl font-medium text-ink">주보</h2>
+            <span class="inline-block px-3 py-1 rounded-full bg-beigeSoft text-brand text-xs font-bold tracking-wide mb-2.5">WEEKLY BULLETIN</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">주보</h2>
           </div>
-          <p class="text-xs text-muted">주보를 선택하시면 예배 순서와 교회 소식을 보실 수 있습니다.</p>
+          <p class="text-sm text-muted">주보를 선택하면 이번 주 예배 순서와 교회 소식을 확인할 수 있어요.</p>
         </div>
 
         <!-- 주보 카드 리스트 -->
-        <div id="bulletinGridContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+        <div id="bulletinGridContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
       </div>
     </section>
 
     <!-- ==================== 6. 앨범 섹션 (#albums) ==================== -->
-    <section id="albums" class="py-20 sm:py-24 px-5 sm:px-8">
-      <div class="max-w-6xl mx-auto">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-12">
+    <section id="albums" class="py-16 sm:py-24 px-5 sm:px-6 bg-bgWarm">
+      <div class="max-w-5xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-10">
           <div>
-            <p class="text-xs font-semibold tracking-[0.2em] uppercase text-brand mb-2">Community Album</p>
-            <h2 class="font-editorial text-2xl sm:text-3xl font-medium text-ink">앨범</h2>
+            <span class="inline-block px-3 py-1 rounded-full bg-beigeSoft text-brand text-xs font-bold tracking-wide mb-2.5">COMMUNITY ALBUM</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">앨범</h2>
           </div>
-          <p class="text-xs text-muted">한 몸으로 모여 예배하고 교제한 소중한 순간들을 담습니다.</p>
+          <p class="text-sm text-muted">함께 예배하고 교제한 따뜻한 순간들을 담았습니다.</p>
         </div>
 
-        <!-- 3열 미니멀 갤러리 그리드 -->
-        <div id="albumGridContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        <!-- 3열 갤러리 그리드 -->
+        <div id="albumGridContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
       </div>
     </section>
 
     <!-- ==================== 7. 예배 및 오시는 길 (#info) ==================== -->
-    <section id="info" class="py-20 sm:py-24 px-5 sm:px-8 bg-surface border-t border-hairline">
-      <div class="max-w-6xl mx-auto">
-        <div class="mb-12">
-          <p class="text-xs font-semibold tracking-[0.2em] uppercase text-brand mb-2">Worship & Location</p>
-          <h2 class="font-editorial text-2xl sm:text-3xl font-medium text-ink">예배 및 오시는 길</h2>
+    <section id="info" class="py-16 sm:py-24 px-5 sm:px-6 bg-surface border-t border-hairline">
+      <div class="max-w-5xl mx-auto">
+        <div class="mb-10">
+          <span class="inline-block px-3 py-1 rounded-full bg-beigeSoft text-brand text-xs font-bold tracking-wide mb-2.5">WORSHIP &amp; LOCATION</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">예배 및 오시는 길</h2>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           <!-- 좌측: 예배 시간 안내 -->
-          <div class="lg:col-span-6 p-7 sm:p-8 rounded-2xl bg-bgWarm border border-hairline flex flex-col justify-between">
+          <div class="lg:col-span-6 p-6 sm:p-8 rounded-3xl bg-bgWarm border border-hairline flex flex-col justify-between">
             <div>
-              <div class="flex items-center justify-between mb-6 pb-4 border-b border-hairline">
-                <h3 class="font-editorial text-xl font-medium text-ink">예배 시간</h3>
-                <span class="text-xs font-medium text-brand bg-beigeSoft px-3 py-1 rounded-full">담임목사 최승원 목사</span>
+              <div class="flex items-center justify-between gap-2 mb-6">
+                <h3 class="text-xl font-extrabold text-ink">예배 시간</h3>
+                <span class="text-xs font-bold text-brand bg-beigeSoft px-3.5 py-1.5 rounded-full">담임목사 최승원 목사</span>
               </div>
 
-              <ul class="divide-y divide-hairline text-sm">
-                <li class="py-4 first:pt-0 flex items-center justify-between gap-4">
+              <div class="space-y-3">
+                <div class="p-4 rounded-2xl bg-surface border border-hairline/80 flex items-center justify-between gap-3">
                   <div>
-                    <p class="font-medium text-ink text-base">주일기쁨예배</p>
-                    <p class="text-xs text-muted mt-0.5">온 성도가 함께 드리는 주일 예배</p>
+                    <p class="font-bold text-ink text-[15px] sm:text-base">주일기쁨예배</p>
+                    <p class="text-xs sm:text-sm text-muted mt-0.5">온 성도가 함께 드리는 주일 예배</p>
                   </div>
-                  <span class="font-semibold text-brand shrink-0">주일 오전 11:00</span>
-                </li>
-                <li class="py-4 flex items-center justify-between gap-4">
+                  <span class="px-3 py-1.5 rounded-xl bg-beigeSoft text-brand text-xs sm:text-sm font-bold shrink-0">주일 오전 11:00</span>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-surface border border-hairline/80 flex items-center justify-between gap-3">
                   <div>
-                    <p class="font-medium text-ink text-base">매일희망예배</p>
-                    <p class="text-xs text-muted mt-0.5">말씀과 기도로 여는 새벽 예배</p>
+                    <p class="font-bold text-ink text-[15px] sm:text-base">매일희망예배</p>
+                    <p class="text-xs sm:text-sm text-muted mt-0.5">말씀과 기도로 여는 새벽 예배</p>
                   </div>
-                  <span class="font-semibold text-brand shrink-0">월~금 매일 새벽 6:00</span>
-                </li>
-                <li class="py-4 last:pb-0 flex items-center justify-between gap-4">
+                  <span class="px-3 py-1.5 rounded-xl bg-beigeSoft text-brand text-xs sm:text-sm font-bold shrink-0">월~금 새벽 6:00</span>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-surface border border-hairline/80 flex items-center justify-between gap-3">
                   <div>
-                    <p class="font-medium text-ink text-base">금요회복예배</p>
-                    <p class="text-xs text-muted mt-0.5">찬양과 깊은 기도로 회복하는 예배</p>
+                    <p class="font-bold text-ink text-[15px] sm:text-base">금요회복예배</p>
+                    <p class="text-xs sm:text-sm text-muted mt-0.5">찬양과 깊은 기도로 회복하는 예배</p>
                   </div>
-                  <span class="font-semibold text-brand shrink-0">매주 금요일 오후 8:30</span>
-                </li>
-              </ul>
+                  <span class="px-3 py-1.5 rounded-xl bg-beigeSoft text-brand text-xs sm:text-sm font-bold shrink-0">금요일 오후 8:30</span>
+                </div>
+              </div>
             </div>
 
-            <p class="text-xs text-muted mt-6 pt-4 border-t border-hairline">
+            <p class="text-xs sm:text-sm text-muted mt-5 pt-4 border-t border-hairline">
               * 모든 예배는 미도타운 203호 그교회 본당에서 드려집니다.
             </p>
           </div>
 
           <!-- 우측: 오시는 길 -->
-          <div class="lg:col-span-6 p-7 sm:p-8 rounded-2xl bg-bgWarm border border-hairline flex flex-col justify-between">
+          <div class="lg:col-span-6 p-6 sm:p-8 rounded-3xl bg-bgWarm border border-hairline flex flex-col justify-between">
             <div>
-              <div class="mb-6 pb-4 border-b border-hairline">
-                <h3 class="font-editorial text-xl font-medium text-ink">오시는 길</h3>
+              <h3 class="text-xl font-extrabold text-ink mb-6">오시는 길</h3>
+
+              <div class="p-5 rounded-2xl bg-surface border border-hairline/80 mb-5">
+                <p class="text-xs font-bold text-brand mb-1.5">교회 주소</p>
+                <p class="text-base sm:text-lg font-bold text-ink leading-snug">
+                  경기도 용인시 기흥구 동백중앙로 205 미도타운 203호
+                </p>
               </div>
 
-              <p class="text-xs font-medium text-brand mb-2">교회 주소</p>
-              <p class="text-base sm:text-lg font-medium text-ink leading-snug mb-3">
-                경기도 용인시 기흥구 동백중앙로 205 미도타운 203호
-              </p>
-              <p class="text-sm text-muted leading-relaxed mb-8">
+              <p class="text-[14px] sm:text-[15px] text-muted leading-relaxed mb-6">
                 처음 방문하시는 분도 편안하게 예배의 자리에 함께하실 수 있습니다. 언제든 열린 마음으로 찾아와 주세요.
               </p>
             </div>
@@ -430,9 +420,9 @@
             <div class="flex flex-wrap items-center gap-2.5 pt-4 border-t border-hairline">
               <button
                 onclick="copyAddress()"
-                class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-brand hover:bg-brandHover text-white text-xs font-medium transition-colors"
+                class="inline-flex items-center gap-1.5 px-5 py-3 rounded-2xl bg-brand hover:bg-brandHover text-white text-sm font-bold transition-colors shadow-sm"
               >
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                 </svg>
                 <span>주소 복사</span>
@@ -442,10 +432,10 @@
                 href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%9A%A9%EC%9D%B8%EC%8B%9C%20%EA%B8%B0%ED%9D%A5%EA%B5%AC%20%EB%8F%99%EB%B0%B1%EC%A4%91%EC%95%99%EB%A1%9C%20205%20%EB%AF%B8%EB%8F%84%ED%83%80%EC%9A%B4"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-surface border border-hairline hover:border-brand text-ink text-xs font-medium transition-colors"
+                class="inline-flex items-center gap-1.5 px-4 py-3 rounded-2xl bg-surface border border-hairline hover:border-brand text-ink text-sm font-bold transition-colors"
               >
                 <span>네이버 지도</span>
-                <svg class="w-3 h-3 text-muted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <svg class="w-3.5 h-3.5 text-muted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
                 </svg>
               </a>
@@ -454,10 +444,10 @@
                 href="https://map.kakao.com/?q=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%9A%A9%EC%9D%B8%EC%8B%9C%20%EA%B8%B0%ED%9D%A5%EA%B5%AC%20%EB%8F%99%EB%B0%B1%EC%A4%91%EC%95%99%EB%A1%9C%20205%20%EB%AF%B8%EB%8F%84%ED%83%80%EC%9A%B4"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-surface border border-hairline hover:border-brand text-ink text-xs font-medium transition-colors"
+                class="inline-flex items-center gap-1.5 px-4 py-3 rounded-2xl bg-surface border border-hairline hover:border-brand text-ink text-sm font-bold transition-colors"
               >
                 <span>카카오맵</span>
-                <svg class="w-3 h-3 text-muted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <svg class="w-3.5 h-3.5 text-muted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
                 </svg>
               </a>
@@ -469,9 +459,9 @@
   </main>
 
   <!-- ==================== 8. 푸터 ==================== -->
-  <footer class="bg-bgWarm border-t border-hairline py-12 px-5 sm:px-8">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-      <div class="flex items-start sm:items-center gap-4">
+  <footer class="bg-bgWarm border-t border-hairline py-10 px-5 sm:px-6">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+      <div class="flex items-start sm:items-center gap-3.5">
         <img
           src="logo-header.png"
           alt="기독교대한감리회 그교회"
@@ -479,17 +469,17 @@
           onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
         />
         <svg class="hidden h-7 w-auto shrink-0" viewBox="0 0 110 68" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <rect x="59" y="4" width="3.5" height="30" rx="0.8" fill="#85583F" />
-          <rect x="49.5" y="13" width="22.5" height="3.5" rx="0.8" fill="#85583F" />
-          <path d="M6 62L36 39C37.5 37.8 39.6 38 40.8 39.4L44 43.2C45.2 44.6 45 46.7 43.6 47.9L27 62H6Z" fill="#85583F" />
-          <path d="M31 62L45.5 49.5C47 48.2 49.2 48.2 50.6 49.5L63.5 62H31Z" fill="#CFAF88" />
-          <path d="M40.5 36L46.5 30.8C48 29.5 50.2 29.7 51.4 31.2L56.5 37.5C57.5 38.7 57.8 40.3 57.2 41.8L55.2 47.5L40.5 36Z" fill="#CFAF88" />
-          <path d="M49 27.5L53.5 23.5C55 22.2 57.2 22.4 58.5 23.8L61.2 26.8C62.4 28.2 62.2 30.3 60.8 31.5L57 34.8L49 27.5Z" fill="#E5D7C1" />
-          <path d="M58.5 62L55 43.5C54.6 41.5 55.3 39.5 56.8 38.2L60.2 35.2C61.8 33.8 64.2 33.9 65.7 35.4L92 62H58.5Z" fill="#85583F" />
-          <path d="M96 62L71.5 37.5C70 36 70 33.6 71.5 32.1L74.5 29.1C76 27.6 78.4 27.6 79.9 29.1L107 56.2V62H96Z" fill="#CFAF88" />
+          <rect x="59" y="4" width="3.5" height="30" rx="0.8" fill="#C46A38" />
+          <rect x="49.5" y="13" width="22.5" height="3.5" rx="0.8" fill="#C46A38" />
+          <path d="M6 62L36 39C37.5 37.8 39.6 38 40.8 39.4L44 43.2C45.2 44.6 45 46.7 43.6 47.9L27 62H6Z" fill="#C46A38" />
+          <path d="M31 62L45.5 49.5C47 48.2 49.2 48.2 50.6 49.5L63.5 62H31Z" fill="#F0B88A" />
+          <path d="M40.5 36L46.5 30.8C48 29.5 50.2 29.7 51.4 31.2L56.5 37.5C57.5 38.7 57.8 40.3 57.2 41.8L55.2 47.5L40.5 36Z" fill="#F0B88A" />
+          <path d="M49 27.5L53.5 23.5C55 22.2 57.2 22.4 58.5 23.8L61.2 26.8C62.4 28.2 62.2 30.3 60.8 31.5L57 34.8L49 27.5Z" fill="#FDE8D7" />
+          <path d="M58.5 62L55 43.5C54.6 41.5 55.3 39.5 56.8 38.2L60.2 35.2C61.8 33.8 64.2 33.9 65.7 35.4L92 62H58.5Z" fill="#C46A38" />
+          <path d="M96 62L71.5 37.5C70 36 70 33.6 71.5 32.1L74.5 29.1C76 27.6 78.4 27.6 79.9 29.1L107 56.2V62H96Z" fill="#F0B88A" />
         </svg>
         <div class="space-y-1">
-          <p class="text-sm font-semibold text-ink">기독교대한감리회 그교회 (The Church)</p>
+          <p class="text-sm font-bold text-ink">기독교대한감리회 그교회 (The Church)</p>
           <p class="text-xs text-muted">경기도 용인시 기흥구 동백중앙로 205 미도타운 203호 · 담임목사 최승원 목사</p>
         </div>
       </div>
@@ -498,12 +488,12 @@
   </footer>
 
   <!-- ==================== 모달 1: 설교 상세 & 유튜브 플레이어 ==================== -->
-  <div id="sermonModal" class="hidden fixed inset-0 z-50 bg-ink/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'sermonModal')">
+  <div id="sermonModal" class="hidden fixed inset-0 z-50 bg-ink/50 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'sermonModal')">
     <div class="bg-surface rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl modal-enter max-h-[90vh] flex flex-col">
       <div class="flex items-center justify-between px-6 py-4 border-b border-hairline shrink-0">
-        <span class="text-xs font-semibold tracking-[0.18em] uppercase text-brand">Sermon</span>
-        <button onclick="closeSermonModal()" class="p-1.5 rounded-full hover:bg-beigeSoft text-muted hover:text-ink transition-colors" aria-label="닫기">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <span class="px-3 py-1 rounded-full bg-beigeSoft text-brand text-xs font-bold tracking-wide">SERMON</span>
+        <button onclick="closeSermonModal()" class="p-2 rounded-full hover:bg-beigeSoft text-muted hover:text-ink transition-colors" aria-label="닫기">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
@@ -513,27 +503,27 @@
   </div>
 
   <!-- ==================== 모달 2: 주보 뷰어 ==================== -->
-  <div id="bulletinModal" class="hidden fixed inset-0 z-50 bg-ink/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'bulletinModal')">
+  <div id="bulletinModal" class="hidden fixed inset-0 z-50 bg-ink/50 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'bulletinModal')">
     <div class="bg-surface rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl modal-enter max-h-[90vh] flex flex-col">
       <div class="flex items-center justify-between px-6 py-4 border-b border-hairline shrink-0">
-        <span class="text-xs font-semibold tracking-[0.18em] uppercase text-brand">Weekly Bulletin</span>
-        <button onclick="closeModal('bulletinModal')" class="p-1.5 rounded-full hover:bg-beigeSoft text-muted hover:text-ink transition-colors" aria-label="닫기">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <span class="px-3 py-1 rounded-full bg-beigeSoft text-brand text-xs font-bold tracking-wide">WEEKLY BULLETIN</span>
+        <button onclick="closeModal('bulletinModal')" class="p-2 rounded-full hover:bg-beigeSoft text-muted hover:text-ink transition-colors" aria-label="닫기">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
-      <div id="bulletinModalBody" class="p-6 sm:p-8 overflow-y-auto space-y-6"></div>
+      <div id="bulletinModalBody" class="p-6 sm:p-7 overflow-y-auto space-y-6"></div>
     </div>
   </div>
 
   <!-- ==================== 모달 3: 앨범 라이트박스 ==================== -->
-  <div id="albumModal" class="hidden fixed inset-0 z-50 bg-ink/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'albumModal')">
+  <div id="albumModal" class="hidden fixed inset-0 z-50 bg-ink/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'albumModal')">
     <div class="bg-surface rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl modal-enter max-h-[90vh] flex flex-col">
       <div class="flex items-center justify-between px-6 py-4 border-b border-hairline shrink-0">
-        <span id="albumModalDate" class="text-xs font-medium tracking-wider text-brand"></span>
-        <button onclick="closeModal('albumModal')" class="p-1.5 rounded-full hover:bg-beigeSoft text-muted hover:text-ink transition-colors" aria-label="닫기">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <span id="albumModalDate" class="px-3 py-1 rounded-full bg-beigeSoft text-brand text-xs font-bold"></span>
+        <button onclick="closeModal('albumModal')" class="p-2 rounded-full hover:bg-beigeSoft text-muted hover:text-ink transition-colors" aria-label="닫기">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
@@ -544,7 +534,7 @@
 
   <!-- ==================== 토스트 알림 ==================== -->
   <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-2">
-    <div class="bg-ink text-white text-xs sm:text-sm px-5 py-3 rounded-full shadow-lg flex items-center gap-2 whitespace-nowrap">
+    <div class="bg-ink text-white text-sm font-medium px-5 py-3 rounded-2xl shadow-lg flex items-center gap-2 whitespace-nowrap">
       <span class="w-2 h-2 rounded-full bg-sand"></span>
       <span id="toastMessage">알림</span>
     </div>
@@ -559,4 +549,466 @@
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwEdvTrZ3RP3FkFhZRUojiv2bGEUxJLzIPST3hAXunykN1TbXsFI2REl3gA820eAlpz/exec";
 
     // 기본 샘플 데이터 (구글 시트 데이터가 아직 비어 있거나 네트워크 오류 시 자동 표시)
-// ... existing code ... -->
+    const DEFAULT_DATA = {
+      sermons: [
+        {
+          date: "2026-12-20",
+          title: "반석 위에 세워지는 삶",
+          scripture: "마태복음 16:13-20",
+          preacher: "최승원 목사",
+          youtubeUrl: "",
+          summary: "세상의 흔들리는 기준이 아니라 오직 예수 그리스도를 향한 믿음의 고백 위에 우리의 가정과 교회가 굳건히 서게 됩니다."
+        },
+        {
+          date: "2026-12-13",
+          title: "한 몸으로 부르심 받은 공동체",
+          scripture: "로마서 12:3-8",
+          preacher: "최승원 목사",
+          youtubeUrl: "",
+          summary: "서로 다른 은사와 모양을 가진 우리가 그리스도 안에서 하나로 연결될 때, 교회는 세상을 품는 따뜻한 가족이 됩니다."
+        },
+        {
+          date: "2026-12-06",
+          title: "아름다운 삶의 걸음으로 전하는 평화",
+          scripture: "이사야 52:7-10",
+          preacher: "최승원 목사",
+          youtubeUrl: "",
+          summary: "복음은 말로만 머무르지 않고 일상의 작은 친절과 사랑의 발걸음을 통해 이웃에게 평화의 소식으로 흘러갑니다."
+        }
+      ],
+      bulletins: [
+        {
+          date: "2026-12-20",
+          title: "주일기쁨예배 주보",
+          sermonTitle: "반석 위에 세워지는 삶",
+          scripture: "마태복음 16:13-20",
+          order: "경배와 찬양\n대표기도\n성경봉독\n말씀 선포 (최승원 목사)\n봉헌 및 축도",
+          news: "1. 그교회에 처음 오신 분들을 진심으로 환영합니다.\n2. 매일희망예배가 월~금 새벽 6시에 본당에서 드려집니다.\n3. 금요회복예배가 매주 금요일 오후 8시 30분에 있습니다.",
+          imageUrl: ""
+        },
+        {
+          date: "2026-12-13",
+          title: "주일기쁨예배 주보",
+          sermonTitle: "한 몸으로 부르심 받은 공동체",
+          scripture: "로마서 12:3-8",
+          order: "경배와 찬양\n대표기도\n성경봉독\n말씀 선포 (최승원 목사)\n봉헌 및 축도",
+          news: "1. 예배 후 따뜻한 다과와 교제의 시간이 준비되어 있습니다.\n2. 연말 이웃 사랑 나눔에 마음을 모아 주셔서 감사합니다.",
+          imageUrl: ""
+        }
+      ],
+      albums: [
+        {
+          date: "2026-12-20",
+          title: "주일 예배 후 따뜻한 교제",
+          description: "예배를 마치고 한자리에 모여 서로의 안부를 나누며 웃음꽃을 피운 감사한 주일이었습니다.",
+          imageUrl: ""
+        },
+        {
+          date: "2026-12-12",
+          title: "금요회복예배 찬양과 기도",
+          description: "한 주간의 지친 마음을 내려놓고 함께 찬양하며 주님의 위로를 경험한 시간이었습니다.",
+          imageUrl: ""
+        },
+        {
+          date: "2026-12-06",
+          title: "그교회 소그룹 나눔",
+          description: "말씀을 삶에 적용하며 서로를 위해 진심으로 기도해 주는 따뜻한 공동체의 순간입니다.",
+          imageUrl: ""
+        }
+      ]
+    };
+
+    let churchData = { ...DEFAULT_DATA };
+
+    // HTML 이스케이프
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // 유튜브 URL -> 임베드 ID 추출
+    function extractYoutubeId(url) {
+      if (!url) return null;
+      const regExp = /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
+      const match = String(url).match(regExp);
+      return match ? match[1] : null;
+    }
+
+    // 구글 드라이브 공유 링크 -> 직접 이미지 URL 변환
+    function normalizeImageUrl(url) {
+      if (!url) return "";
+      const str = String(url).trim();
+      const driveMatch = str.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/) || str.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (driveMatch && str.includes("drive.google.com")) {
+        return `https://drive.google.com/thumbnail?id=${driveMatch[1]}&sz=w1200`;
+      }
+      return str;
+    }
+
+    // ==================== 렌더링: 말씀 ====================
+    function renderSermons(sermons) {
+      const container = document.getElementById("sermonGridContainer");
+      if (!sermons || sermons.length === 0) {
+        container.innerHTML = `<div class="col-span-full p-8 rounded-3xl bg-surface border border-hairline text-center text-sm text-muted">등록된 설교가 아직 없습니다.</div>`;
+        return;
+      }
+
+      container.innerHTML = sermons.map((item, idx) => {
+        const ytId = extractYoutubeId(item.youtubeUrl || item.youtube || item.videoUrl);
+        const thumbUrl = ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : "";
+        const date = escapeHtml(item.date || "");
+        const title = escapeHtml(item.title || "제목 없음");
+        const scripture = escapeHtml(item.scripture || item.bible || "");
+        const preacher = escapeHtml(item.preacher || "최승원 목사");
+
+        return `
+          <article
+            onclick="openSermonModal(${idx})"
+            class="group cursor-pointer rounded-3xl bg-surface border border-hairline/90 hover:border-sand hover:shadow-lg transition-all overflow-hidden flex flex-col"
+          >
+            <div class="relative aspect-video bg-beigeSoft overflow-hidden flex items-center justify-center">
+              ${
+                thumbUrl
+                  ? `<img src="${thumbUrl}" alt="${title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" />`
+                  : `<div class="flex flex-col items-center justify-center text-brand/70 p-4 text-center">
+                       <svg class="w-10 h-10 mb-1.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                         <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                         <path stroke-linecap="round" stroke-linejoin="round" d="M15.91 11.672a.375.375 0 010 .656l-5.603 3.113a.375.375 0 01-.557-.328V8.887c0-.286.307-.466.557-.327l5.603 3.112z" />
+                       </svg>
+                       <span class="text-xs font-bold">말씀 보기</span>
+                     </div>`
+              }
+              <div class="absolute inset-0 bg-ink/10 group-hover:bg-ink/20 transition-colors flex items-center justify-center">
+                ${
+                  thumbUrl
+                    ? `<span class="w-12 h-12 rounded-full bg-surface/95 text-brand flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
+                         <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                       </span>`
+                    : ""
+                }
+              </div>
+            </div>
+            <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                  <span class="text-xs font-bold text-brand bg-beigeSoft px-2.5 py-1 rounded-full">${date}</span>
+                  ${scripture ? `<span class="text-xs font-medium text-muted truncate">${scripture}</span>` : ""}
+                </div>
+                <h3 class="text-lg font-bold text-ink leading-snug group-hover:text-brand transition-colors mb-2">${title}</h3>
+              </div>
+              <p class="text-xs font-medium text-muted pt-3 mt-2 border-t border-hairline/70">${preacher}</p>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // ==================== 렌더링: 주보 ====================
+    function renderBulletins(bulletins) {
+      const container = document.getElementById("bulletinGridContainer");
+      if (!bulletins || bulletins.length === 0) {
+        container.innerHTML = `<div class="col-span-full p-8 rounded-3xl bg-bgWarm border border-hairline text-center text-sm text-muted">등록된 주보가 아직 없습니다.</div>`;
+        return;
+      }
+
+      container.innerHTML = bulletins.map((item, idx) => {
+        const date = escapeHtml(item.date || "");
+        const title = escapeHtml(item.title || "주일 주보");
+        const sermonTitle = escapeHtml(item.sermonTitle || item.subtitle || "");
+
+        return `
+          <button
+            type="button"
+            onclick="openBulletinModal(${idx})"
+            class="text-left p-5 sm:p-6 rounded-3xl bg-bgWarm border border-hairline/90 hover:border-sand hover:bg-surface hover:shadow-md transition-all flex flex-col justify-between group"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-full bg-beigeSoft text-brand text-xs font-bold">${date}</span>
+                <svg class="w-4 h-4 text-muted group-hover:text-brand group-hover:translate-x-0.5 transition-all" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-ink group-hover:text-brand transition-colors leading-snug">${title}</h3>
+              ${sermonTitle ? `<p class="text-xs sm:text-sm text-muted mt-1.5 line-clamp-2">${sermonTitle}</p>` : ""}
+            </div>
+            <span class="inline-flex items-center gap-1 text-xs font-bold text-brand mt-4 pt-3 border-t border-hairline/70">주보 열기</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    // ==================== 렌더링: 앨범 ====================
+    function renderAlbums(albums) {
+      const container = document.getElementById("albumGridContainer");
+      if (!albums || albums.length === 0) {
+        container.innerHTML = `<div class="col-span-full p-8 rounded-3xl bg-surface border border-hairline text-center text-sm text-muted">등록된 앨범 사진이 아직 없습니다.</div>`;
+        return;
+      }
+
+      container.innerHTML = albums.map((item, idx) => {
+        const imgUrl = normalizeImageUrl(item.imageUrl || item.image || item.photoUrl);
+        const date = escapeHtml(item.date || "");
+        const title = escapeHtml(item.title || "그교회 이야기");
+
+        return `
+          <article
+            onclick="openAlbumModal(${idx})"
+            class="group cursor-pointer rounded-3xl bg-surface border border-hairline/90 hover:border-sand hover:shadow-lg transition-all overflow-hidden flex flex-col"
+          >
+            <div class="aspect-[4/3] bg-beigeSoft overflow-hidden flex items-center justify-center">
+              ${
+                imgUrl
+                  ? `<img src="${imgUrl}" alt="${title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" />`
+                  : `<div class="flex flex-col items-center justify-center text-brand/60 p-4">
+                       <svg class="w-10 h-10 mb-1.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                         <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+                       </svg>
+                       <span class="text-xs font-semibold">사진 준비 중</span>
+                     </div>`
+              }
+            </div>
+            <div class="p-5">
+              <p class="text-xs font-bold text-brand mb-1">${date}</p>
+              <h3 class="text-base font-bold text-ink group-hover:text-brand transition-colors leading-snug">${title}</h3>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // ==================== 모달 제어 ====================
+    function openSermonModal(idx) {
+      const item = churchData.sermons[idx];
+      if (!item) return;
+
+      const ytId = extractYoutubeId(item.youtubeUrl || item.youtube || item.videoUrl);
+      const body = document.getElementById("sermonModalBody");
+
+      body.innerHTML = `
+        ${
+          ytId
+            ? `<div class="aspect-video w-full rounded-2xl overflow-hidden bg-ink">
+                 <iframe class="w-full h-full" src="https://www.youtube.com/embed/${ytId}?rel=0" title="${escapeHtml(item.title)}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+               </div>`
+            : `<div class="p-6 rounded-2xl bg-beigeSoft text-center text-sm text-brand font-medium">설교 영상이 곧 업데이트될 예정입니다.</div>`
+        }
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="px-3 py-1 rounded-full bg-beigeSoft text-brand text-xs font-bold">${escapeHtml(item.date || "")}</span>
+            ${item.scripture || item.bible ? `<span class="text-xs sm:text-sm font-semibold text-muted">${escapeHtml(item.scripture || item.bible)}</span>` : ""}
+          </div>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-ink leading-snug mb-1.5">${escapeHtml(item.title || "")}</h3>
+          <p class="text-sm font-medium text-muted">${escapeHtml(item.preacher || "최승원 목사")}</p>
+        </div>
+        ${
+          item.summary || item.content
+            ? `<div class="p-5 rounded-2xl bg-bgWarm border border-hairline text-[15px] text-ink leading-relaxed whitespace-pre-line">${escapeHtml(item.summary || item.content)}</div>`
+            : ""
+        }
+      `;
+
+      document.getElementById("sermonModal").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeSermonModal() {
+      document.getElementById("sermonModalBody").innerHTML = "";
+      closeModal("sermonModal");
+    }
+
+    function openBulletinModal(idx) {
+      const item = churchData.bulletins[idx];
+      if (!item) return;
+
+      const imgUrl = normalizeImageUrl(item.imageUrl || item.image);
+      const body = document.getElementById("bulletinModalBody");
+
+      body.innerHTML = `
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-beigeSoft text-brand text-xs font-bold mb-2">${escapeHtml(item.date || "")}</span>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-ink leading-snug">${escapeHtml(item.title || "주일 주보")}</h3>
+          ${
+            item.sermonTitle
+              ? `<p class="text-sm sm:text-base font-semibold text-brand mt-1.5">말씀: ${escapeHtml(item.sermonTitle)} ${item.scripture ? `(${escapeHtml(item.scripture)})` : ""}</p>`
+              : ""
+          }
+        </div>
+        ${
+          imgUrl
+            ? `<div class="rounded-2xl overflow-hidden border border-hairline">
+                 <img src="${imgUrl}" alt="${escapeHtml(item.title)}" class="w-full h-auto" />
+               </div>`
+            : ""
+        }
+        ${
+          item.order
+            ? `<div class="p-5 rounded-2xl bg-bgWarm border border-hairline">
+                 <h4 class="text-sm font-extrabold text-brand mb-2.5">예배 순서</h4>
+                 <div class="text-[15px] text-ink leading-relaxed whitespace-pre-line">${escapeHtml(item.order)}</div>
+               </div>`
+            : ""
+        }
+        ${
+          item.news || item.content
+            ? `<div class="p-5 rounded-2xl bg-bgWarm border border-hairline">
+                 <h4 class="text-sm font-extrabold text-brand mb-2.5">교회 소식</h4>
+                 <div class="text-[15px] text-ink leading-relaxed whitespace-pre-line">${escapeHtml(item.news || item.content)}</div>
+               </div>`
+            : ""
+        }
+      `;
+
+      document.getElementById("bulletinModal").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function openAlbumModal(idx) {
+      const item = churchData.albums[idx];
+      if (!item) return;
+
+      const imgUrl = normalizeImageUrl(item.imageUrl || item.image || item.photoUrl);
+      document.getElementById("albumModalDate").textContent = item.date || "ALBUM";
+
+      document.getElementById("albumModalBody").innerHTML = `
+        ${
+          imgUrl
+            ? `<div class="rounded-2xl overflow-hidden bg-bgWarm border border-hairline">
+                 <img src="${imgUrl}" alt="${escapeHtml(item.title)}" class="w-full max-h-[60vh] object-contain mx-auto" />
+               </div>`
+            : `<div class="p-10 rounded-2xl bg-beigeSoft text-center text-sm text-brand font-medium">등록된 이미지가 없습니다.</div>`
+        }
+        <div>
+          <h3 class="text-xl font-extrabold text-ink mb-2">${escapeHtml(item.title || "")}</h3>
+          ${item.description || item.content ? `<p class="text-[15px] text-muted leading-relaxed whitespace-pre-line">${escapeHtml(item.description || item.content)}</p>` : ""}
+        </div>
+      `;
+
+      document.getElementById("albumModal").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    function closeModalOnBackdrop(event, modalId) {
+      if (event.target.id === modalId) {
+        if (modalId === "sermonModal") {
+          closeSermonModal();
+        } else {
+          closeModal(modalId);
+        }
+      }
+    }
+
+    // ESC 키로 모달 닫기
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (!document.getElementById("sermonModal").classList.contains("hidden")) closeSermonModal();
+        if (!document.getElementById("bulletinModal").classList.contains("hidden")) closeModal("bulletinModal");
+        if (!document.getElementById("albumModal").classList.contains("hidden")) closeModal("albumModal");
+      }
+    });
+
+    // ==================== 모바일 메뉴 & 주소 복사 ====================
+    function toggleMobileMenu() {
+      const menu = document.getElementById("mobileMenu");
+      const openIcon = document.getElementById("menuIconOpen");
+      const closeIcon = document.getElementById("menuIconClose");
+      const isHidden = menu.classList.contains("hidden");
+      menu.classList.toggle("hidden", !isHidden);
+      openIcon.classList.toggle("hidden", isHidden);
+      closeIcon.classList.toggle("hidden", !isHidden);
+    }
+
+    function closeMobileMenu() {
+      document.getElementById("mobileMenu").classList.add("hidden");
+      document.getElementById("menuIconOpen").classList.remove("hidden");
+      document.getElementById("menuIconClose").classList.add("hidden");
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toastMessage").textContent = message;
+      toast.classList.remove("opacity-0", "translate-y-2");
+      toast.classList.add("opacity-100", "translate-y-0");
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("opacity-100", "translate-y-0");
+        toast.classList.add("opacity-0", "translate-y-2");
+      }, 2500);
+    }
+
+    function copyAddress() {
+      const address = "경기도 용인시 기흥구 동백중앙로 205 미도타운 203호";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(address)
+          .then(() => showToast("교회 주소가 복사되었습니다."))
+          .catch(() => fallbackCopy(address));
+      } else {
+        fallbackCopy(address);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast("교회 주소가 복사되었습니다.");
+      } catch (err) {
+        showToast("주소 복사에 실패했습니다.");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // ==================== 구글 시트 데이터 로드 ====================
+    async function loadChurchData() {
+      // 기본 데이터 먼저 렌더링해 초기 화면 지연 방지
+      renderSermons(churchData.sermons);
+      renderBulletins(churchData.bulletins);
+      renderAlbums(churchData.albums);
+
+      if (!GOOGLE_SCRIPT_URL) return;
+
+      try {
+        const response = await fetch(GOOGLE_SCRIPT_URL);
+        if (!response.ok) throw new Error("Network response was not ok");
+        const data = await response.json();
+
+        if (data && typeof data === "object") {
+          if (Array.isArray(data.sermons) && data.sermons.length > 0) {
+            churchData.sermons = data.sermons;
+            renderSermons(churchData.sermons);
+          }
+          if (Array.isArray(data.bulletins) && data.bulletins.length > 0) {
+            churchData.bulletins = data.bulletins;
+            renderBulletins(churchData.bulletins);
+          }
+          if (Array.isArray(data.albums) && data.albums.length > 0) {
+            churchData.albums = data.albums;
+            renderAlbums(churchData.albums);
+          }
+        }
+      } catch (error) {
+        console.warn("구글 시트 데이터를 불러오지 못해 기본 데이터를 표시합니다:", error);
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", loadChurchData);
+  </script>
+</body>
+</html>
